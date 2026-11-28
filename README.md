@@ -3261,46 +3261,344 @@ En el plano operativo, la entrega de avisos al equipo de desarrollo funciona a t
 
 No existe por el momento una integración con webhooks hacia Discord, Slack o herramientas de guardia como PagerDuty. Asimismo, este canal de notificación técnica se mantiene completamente separado del módulo de notificaciones y recordatorios de NextHappen (historias US29 y US30), cuya única función es informar a los usuarios finales sobre eventos próximos o modificaciones realizadas por los organizadores.
 
+# Capítulo VIII: Experiment-Driven Development
+
 ## 8.1. Experiment Planning
 
-### 8.1.1. As-Is Summary.
-### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims.
-### 8.1.3. Experiment-Ready Questions.
-### 8.1.4. Question Backlog.
-### 8.1.5. Experiment Cards.
+### 8.1.1. As-Is Summary
+
+Al cierre de la fase de verificación y despliegue (Capítulos V, VI y VII), NextHappen cuenta con cuatro componentes operativos: la landing page estática en GitHub Pages (`1asi0732-2620-9095-festora.github.io/next-happen-landing-page/`), la aplicación web en Vue.js desplegada en Vercel (`next-happen-frontend-pi.vercel.app`), la API REST en ASP.NET Core contenerizada en Docker sobre Render (`next-happen-backend.onrender.com`) con persistencia en PostgreSQL, y la aplicación móvil desarrollada en Flutter.
+
+A partir de este estado actual (*As-Is*), el equipo observó que, si bien los flujos principales funcionan técnicamente (exploración del catálogo, reserva y pago simulado, emisión y escaneo de códigos QR y envío de notificaciones), todavía existen incertidumbres sobre el comportamiento real de asistentes y organizadores. El propósito de esta fase no es proponer más funcionalidades de inmediato, sino transformar esas dudas en preguntas concretas y verificables que guíen decisiones de producto basadas en evidencia.
+
+### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims
+
+El material inicial para formular las preguntas de experimentación se recopiló a partir de las sesiones de validación del Capítulo VI, la auditoría de experiencia de usuario y la operación del producto actual:
+
+| Categoría | ID | Declaración / Material Bruto | Premisa o incertidumbre subyacente |
+|---|---|---|---|
+| **Assumptions** (Suposiciones) | RM-A1 | Los asistentes que encuentran un evento mediante filtros combinados de distrito y categoría junto al mapa reservan entradas con mayor rapidez que quienes navegan el listado general. | Se asume que reducir los pasos de filtrado en la vista inicial incrementa el paso desde la ficha del evento hacia el checkout. |
+| **Assumptions** (Suposiciones) | RM-A2 | Enviar un recordatorio automático 24 horas antes del evento disminuye las ausencias (*no-shows*) de personas que ya adquirieron su entrada. | Se asume que gran parte de las inasistencias se deben a olvido o falta de confirmación logística y no a cambios personales del asistente. |
+| **Knowledge Gaps** (Brechas de conocimiento) | RM-K1 | No se conoce con precisión en qué campo o paso abandonan los organizadores independientes cuando intentan publicar su primera feria con categorías de entradas y stands. | Falta evidencia directa sobre si la fricción está en la carga de datos del evento, la definición de aforos o la configuración de precios. |
+| **Knowledge Gaps** (Brechas de conocimiento) | RM-K2 | Se desconoce cuánto tiempo promedio dedica un visitante nuevo en la landing page antes de hacer clic hacia el catálogo web y qué bloque de contenido genera más clics. | No se tiene medición por sección sobre qué propuesta de valor (mapa, prevención de colas con QR o comisiones bajas) motiva el ingreso. |
+| **Ideas** | RM-I1 | Mostrar un bloque de filtros rápidos por distrito y categoría directamente sobre el mapa interactivo en la pantalla principal. | Premisa a probar: la visibilidad inmediata del filtro geográfico reduce el esfuerzo de búsqueda frente a un menú desplegable secundario. |
+| **Ideas** | RM-I2 | Incorporar un botón de confirmación rápida dentro del recordatorio previo al evento para que el asistente tenga su código QR a un toque. | Premisa a probar: facilitar el acceso directo al QR desde el recordatorio aumenta la validación efectiva en puerta. |
+| **Claims** (Afirmaciones) | RM-C1 | Organizadores entrevistados señalaron que "si la publicación toma más de cinco minutos desde el celular o la laptop, prefieren seguir anunciando solo por historias de Instagram". | Afirmación de stakeholder que requiere observarse en tareas reales de creación de eventos. |
+| **Claims** (Afirmaciones) | RM-C2 | Asistentes consultados indicaron que "a veces compran una entrada gratuita o económica y luego olvidan la dirección exacta del local el mismo día del evento". | Afirmación de usuario que sustenta la necesidad de medir el efecto real de los recordatorios con ubicación. |
+
+### 8.1.3. Experiment-Ready Questions
+
+Aplicando la técnica de las *5W+1H* (*Who, What, Where, When, Why, How*) sobre el material bruto, se separaron las preguntas en dos grupos: **impulsadas por creencias (*Belief-led*)**, cuando existe una premisa clara que puede ponerse a prueba, y **exploratorias (*Exploratory*)**, cuando el equipo necesita descubrir información antes de formular una hipótesis.
+
+#### Preguntas Impulsadas por Creencias (*Belief-led*)
+- **Q1:** ¿Colocar filtros rápidos de distrito y categoría visibles junto al mapa interactivo aumenta la proporción de asistentes (18–35 años en Lima) que pasan de consultar un evento a iniciar el checkout en la web de NextHappen? *(Who: asistentes web; What: filtros rápidos sobre mapa; Where: catálogo principal; When: durante la exploración inicial; How: incremento en tasa vista-a-checkout).*
+- **Q2:** ¿Enviar un recordatorio automático con ubicación y acceso directo al código QR 24 horas antes del evento reduce la tasa de inasistencia (*no-show*) de compradores con entrada pagada, medida al momento del escaneo en puerta? *(Who: asistentes con orden pagada; What: recordatorio 24 h antes; Where: app móvil/web y correo; When: 24 h previas al evento; How: porcentaje de tickets validados en `/api/tickets/validate`).*
+- **Q3:** ¿Destacar la ventaja de comisiones reducidas y control de aforo por QR en la primera pantalla de la landing page aumenta el porcentaje de organizadores que hacen clic en el acceso a la plataforma?
+
+#### Preguntas Exploratorias (*Exploratory*)
+- **Q4:** ¿En qué paso específico y por qué motivos experimentan dudas o abandonos los organizadores independientes al crear por primera vez un evento con categorías de entradas y stands en el panel web? *(Who: organizadores de ferias pequeñas; What: flujo de publicación inicial; Where: panel de organizador; When: primer registro de evento; Why/How: identificar fricciones concretas).*
+- **Q5:** ¿Qué criterios de información (precio, distancia al distrito, reseñas previas o fecha) revisan primero los asistentes desde la aplicación móvil antes de guardar un evento en favoritos?
+
+### 8.1.4. Question Backlog
+
+El *Question Backlog* ordena las preguntas de investigación en lugar de listar funcionalidades. Cada pregunta incluye su motivación (*Por qué*) y se puntúa del 1 al 5 en cuatro criterios: **Confianza** (certeza previa disponible; a menor confianza, mayor necesidad de investigar), **Riesgo** (impacto negativo si la premisa resulta falsa), **Impacto** (valor potencial para el negocio) e **Interés** (relevancia estratégica para el equipo). Ante un empate en puntaje total, tiene prioridad la pregunta con mayor **Riesgo**.
+
+El backlog se organiza en dos niveles: un **backlog amplio (*broad*)** que agrupa preguntas de distintas áreas del producto (descubrimiento, asistencia, captación en landing y experiencia del organizador) y un **backlog profundo (*deep*)** enfocado en los dos flujos medulares de esta iteración (conversión de exploración a reserva y asistencia efectiva validada por QR).
+
+| Prioridad | ID | Tipo | Pregunta | Por qué (Motivación) | Confianza (1–5) | Riesgo (1–5) | Impacto (1–5) | Interés (1–5) | Puntaje | Alcance |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | **Q1** | Belief-led | ¿Los filtros rápidos por distrito y categoría junto al mapa aumentan el paso de detalle de evento a inicio de checkout? | Si los usuarios no encuentran rápido ferias en su distrito, abandonan antes de reservar y cae la conversión principal del producto. | 2 | 5 | 5 | 5 | **17** | Deep |
+| 2 | **Q2** | Belief-led | ¿El recordatorio automático 24 h antes con acceso al QR reduce la tasa de *no-show* en puerta? | Una de las propuestas centrales de Festora es reducir la inasistencia (20%–35% en el sector); conviene verificar si el recordatorio realmente mueve ese indicador. | 2 | 5 | 4 | 5 | **16** | Deep |
+| 3 | **Q4** | Exploratory | ¿Qué barreras concretas enfrentan los organizadores al publicar su primer evento con tickets y stands? | Sin oferta recurrente de organizadores el catálogo pierde valor; necesitamos observar dónde se detienen antes de rediseñar el formulario. | 1 | 4 | 5 | 4 | **14** | Broad |
+| 4 | **Q3** | Belief-led | ¿Resaltar comisiones bajas y control de aforo QR en el *hero* de la landing incrementa los clics hacia la app? | Permite verificar si el mensaje principal de la landing atrae al segmento de organizadores o requiere ajuste de redacción. | 3 | 3 | 4 | 4 | **14** | Broad |
+| 5 | **Q5** | Exploratory | ¿Qué atributos revisan primero los asistentes móviles antes de guardar un evento en favoritos? | Ayuda a priorizar la jerarquía visual de las tarjetas en Flutter en futuras iteraciones. | 2 | 2 | 3 | 3 | **10** | Broad |
+
+*(Nota de desempate: Q4 y Q3 suman 14 puntos, pero Q4 ocupa el puesto 3 por presentar mayor Riesgo: 4 frente a 3).*
+
+### 8.1.5. Experiment Cards
+
+A partir de las tres preguntas mejor priorizadas del *Question Backlog* (Q1, Q2 y Q4), se elaboraron tres tarjetas de experimento siguiendo la estructura frontal y posterior de XDPD. Todas las medidas citadas corresponden exclusivamente a las métricas definidas en la sección 8.2.2.
+
+#### Experiment Card 1 — EXP-01 (Filtros rápidos junto al mapa en Web)
+
+| Lado | Campo | Detalle |
+|---|---|---|
+| **Frontal** | **Pregunta** | Q1: ¿Mostrar filtros rápidos de distrito y categoría visibles junto al mapa interactivo aumenta la tasa de conversión de vista de evento a inicio de checkout? |
+| **Frontal** | **Por qué** | La búsqueda fragmentada es la principal frustración de los asistentes limeños; validar si el acceso directo al filtro acelera la decisión evita invertir en cambios visuales sin efecto real. |
+| **Frontal** | **Hipótesis** | $H_1$: Los asistentes expuestos a los filtros rápidos sobre el mapa presentarán una tasa `DBM-01` al menos 8 puntos porcentuales superior frente a la versión actual sin filtros rápidos visibles. |
+| **Frontal** | **Qué (*Simplest Useful Thing*)** | Incorporar una barra fija de selección rápida de distrito y categoría sobre el mapa de la vista `/events` en Vue.js y dividir el tráfico en dos variantes (A/B) con registro de eventos en el *tracking plan*. |
+| **Posterior** | **Medidas** | Primaria: `DBM-01` (*Event-to-Checkout Conversion Rate*). Secundaria: `DBM-02` (*Time to First Event Detail*). |
+| **Posterior** | **Condiciones** | Control (A): catálogo actual con filtros en panel secundario. Experimental (B): catálogo con barra de filtros rápidos visible junto al mapa. |
+| **Posterior** | **Escala** | $\alpha = 0.05$, potencia $80\%$, MDE $= 8$ pp ($p_1 = 15\% \rightarrow p_2 = 23\%$). Muestra teórica: 378 usuarios por variante; escala piloto académica: mínimo 30 sesiones por variante durante 14 días. |
+
+#### Experiment Card 2 — EXP-02 (Recordatorio automático 24 h antes del evento)
+
+| Lado | Campo | Detalle |
+|---|---|---|
+| **Frontal** | **Pregunta** | Q2: ¿Enviar un recordatorio automático 24 horas antes del evento con ubicación y acceso directo al QR reduce la tasa de inasistencia (*no-show*)? |
+| **Frontal** | **Por qué** | Los colectivos culturales reportan hasta 35% de inasistencia; comprobar el impacto real del recordatorio permite saber si justifica mantener infraestructura de envíos programados. |
+| **Frontal** | **Hipótesis** | $H_1$: Los compradores que reciben el recordatorio 24 h antes registrarán una tasa `DBM-03` (*No-Show Rate*) al menos 12 puntos porcentuales menor que el grupo de control sin recordatorio. |
+| **Frontal** | **Qué (*Simplest Useful Thing*)** | Activar el envío programado de recordatorio (notificación interna + correo con dirección y enlace al QR) para el 50% de las órdenes pagadas de eventos de prueba, comparando la validación final en `/api/tickets/validate`. |
+| **Posterior** | **Medidas** | Primaria: `DBM-03` (*Ticket No-Show Rate*). Secundaria: `DBM-04` (*Reminder Open Rate*). |
+| **Posterior** | **Condiciones** | Control (A): confirmación inmediata de compra sin recordatorio previo. Experimental (B): confirmación inmediata + recordatorio automático 24 h antes del inicio. |
+| **Posterior** | **Escala** | $\alpha = 0.05$, potencia $80\%$, MDE $= 12$ pp ($p_1 = 30\% \rightarrow p_2 = 18\%$). Muestra teórica: 199 tickets por grupo; escala piloto académica: cohorte de validación controlada con mínimo 25 tickets por grupo. |
+
+#### Experiment Card 3 — EXP-03 (Exploración de fricciones en publicación de organizadores)
+
+| Lado | Campo | Detalle |
+|---|---|---|
+| **Frontal** | **Pregunta** | Q4: ¿En qué pasos y por qué motivos enfrentan dudas o abandonos los organizadores independientes al crear su primer evento con tickets y stands? |
+| **Frontal** | **Por qué** | Antes de rediseñar el formulario de creación de eventos se necesita evidencia cualitativa y cuantitativa sobre dónde ocurre realmente la fricción. |
+| **Frontal** | **Hipótesis** | No aplica (pregunta exploratoria orientada a descubrir patrones de fricción). |
+| **Frontal** | **Qué (*Simplest Useful Thing*)** | Observar a organizadores reales completando la publicación de un evento de prueba en el panel web mientras se registra el tiempo por paso y la tasa de completitud (`DBM-05`), complementado con entrevista breve posterior. |
+| **Posterior** | **Medidas** | Primaria: `DBM-05` (*First-Event Publish Completion Rate*). Secundaria: tiempo promedio de publicación y conteo de errores de validación por campo. |
+| **Posterior** | **Condiciones** | Grupo de estudio: organizadores de ferias o eventos culturales en Lima (aforo 50–600 personas) sin experiencia previa usando NextHappen, ejecutando la tarea sin asistencia guiada. |
+| **Posterior** | **Escala** | Estudio exploratorio cualitativo-cuantitativo con 5 a 8 organizadores representativos del segmento objetivo. |
+
+---
 
 ## 8.2. Experiment Design
-### 8.2.1. Hypotheses.
+
+### 8.2.1. Hypotheses
+
+Cada pregunta impulsada por creencias se formaliza mediante un par de hipótesis: la **Hipótesis de Trabajo ($H_1$)** —falsificable, verificable y medible— y su correspondiente **Hipótesis Nula ($H_0$)**, que establece que el cambio no produce efecto o que cualquier diferencia observada responde al azar. El objetivo del experimento es poner a prueba las hipótesis para refutar o sostener $H_0$ con evidencia, no "demostrar" que la idea es verdadera.
+
+- **EXP-01 (Filtros rápidos junto al mapa):**
+  - **$H_1$:** Mostrar filtros rápidos de distrito y categoría visibles sobre el mapa en la vista `/events` incrementa la métrica `DBM-01` (*Event-to-Checkout Conversion Rate*) en al menos 8 puntos porcentuales respecto a la interfaz actual (de una línea base estimada de 15% a 23% o más).
+  - **$H_0$:** Mostrar filtros rápidos sobre el mapa no genera un incremento estadísticamente significativo en `DBM-01`, y cualquier diferencia observada entre variantes se debe al azar ($\Delta \text{DBM-01} \le 0$).
+- **EXP-02 (Recordatorio automático 24 h antes):**
+  - **$H_1$:** Enviar un recordatorio automático 24 horas antes del evento con ubicación y acceso directo al código QR reduce la métrica `DBM-03` (*Ticket No-Show Rate*) en al menos 12 puntos porcentuales respecto al grupo sin recordatorio (de una línea base de 30% a 18% o menos).
+  - **$H_0$:** El envío del recordatorio 24 horas antes no produce una reducción estadísticamente significativa en `DBM-03`, siendo cualquier variación atribuible al azar ($\Delta \text{DBM-03} \ge 0$).
+- **EXP-03:** Al tratarse de una pregunta exploratoria, no se plantea una hipótesis confirmatoria previa; los hallazgos servirán como insumo para redactar nuevas hipótesis en la siguiente iteración.
+
 ### 8.2.2. Domain Business Metrics
-### 8.2.3. Measures.
-### 8.2.4. Conditions.
-### 8.2.5. Scale Calculations and Decisions.
-### 8.2.6. Methods Selection.
-### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection.
-### 8.2.8. Web and Mobile Tracking Plan.
+
+Todas las *Experiment Cards* y análisis del capítulo hacen referencia únicamente a las métricas de dominio definidas en el siguiente catálogo, evitando métricas de vanidad (como número bruto de visitas sin acción):
+
+| ID | Nombre de la Métrica | Fórmula de Cálculo | Técnica de Recolección | Meta Deseada |
+|---|---|---|---|---|
+| **DBM-01** | *Event-to-Checkout Conversion Rate* | $\frac{\text{Sesiones con inicio de checkout}}{\text{Sesiones con vista de detalle de evento}} \times 100$ | Eventos `event_detail_viewed` (`/api/metrics/event-view/{eventId}`) y `checkout_started` (`/api/payments/checkout`) registrados en analítica web y backend. | $\ge 23\%$ (+8 pp sobre línea base de 15%) |
+| **DBM-02** | *Time to First Event Detail* | $\text{Mediana}(t_{\text{event\_detail\_viewed}} - t_{\text{catalog\_loaded}})$ en segundos | Timestamps de eventos en frontend Vue.js (Google Analytics 4 / *tracking plan*). | $\le 60\text{ s}$ (reducción frente a los ~120 s iniciales) |
+| **DBM-03** | *Ticket No-Show Rate* | $\frac{\text{Tickets pagados no validados al cierre del evento}}{\text{Total de tickets pagados}} \times 100$ | Contraste entre órdenes en estado `Paid` y registros escaneados en `POST /api/tickets/validate` en PostgreSQL. | $\le 18\%$ (reducción de al menos 12 pp frente al 30% base) |
+| **DBM-04** | *Reminder Open Rate* | $\frac{\text{Recordatorios abiertos o tocados por el asistente}}{\text{Total de recordatorios enviados}} \times 100$ | Evento `reminder_opened` en web/móvil y registro de apertura del envío. | $\ge 45\%$ |
+| **DBM-05** | *First-Event Publish Completion Rate* | $\frac{\text{Organizadores que publican su 1er evento con tickets}}{\text{Organizadores que inician el formulario de creación}} \times 100$ | Eventos `event_create_started` y `organizer_event_published` (`POST /api/events`) más observación en pruebas moderadas. | $\ge 75\%$ en menos de 5 minutos |
+
+### 8.2.3. Measures
+
+La selección de medidas sigue el principio de economía de rastreo: recolectar únicamente los indicadores necesarios para responder cada pregunta durante la ventana activa del experimento, minimizando carga sobre la API en Render y la exposición de datos personales.
+
+| Experimento | Medida Primaria | Medida Secundaria | Métrica *Guardrail* (control de daño) |
+|---|---|---|---|
+| **EXP-01** | `DBM-01` (*Event-to-Checkout Conversion Rate*) | `DBM-02` (*Time to First Event Detail*) | Tasa de errores HTTP `5xx` en `/api/events/public` ($\le 1\%$) y tasa de rebote inmediato en `/events`. |
+| **EXP-02** | `DBM-03` (*Ticket No-Show Rate*) | `DBM-04` (*Reminder Open Rate*) | Tasa de desactivación de notificaciones o reclamos por exceso de avisos ($\le 5\%$). |
+| **EXP-03** | `DBM-05` (*First-Event Publish Completion Rate*) | Tiempo total de creación y errores de validación por campo | Integridad de eventos guardados (0 eventos publicados sin categoría de ticket válida). |
+
+### 8.2.4. Conditions
+
+- **EXP-01 (Condiciones Control vs. Experimental):**
+  - *Condición de Control (A):* Vista `/events` actual donde el mapa y las tarjetas conviven con filtros ubicados en un panel secundario plegable. Opera bajo el supuesto de $H_0$.
+  - *Condición Experimental (B):* Vista `/events` con barra superior fija de filtros rápidos (distrito y categoría) sincronizada directamente con los marcadores del mapa. Asignación aleatoria 50/50 por sesión anónima (`variant_id`), persistida en almacenamiento local para evitar que un mismo usuario cambie de interfaz al recargar.
+- **EXP-02 (Condiciones Control vs. Experimental):**
+  - *Condición de Control (A):* Compradores que reciben únicamente el correo y comprobante inicial al pasar su orden a `Paid`.
+  - *Condición Experimental (B):* Compradores que, además del comprobante inicial, reciben un recordatorio automático 24 horas antes del evento con fecha, dirección exacta y botón de acceso directo a su código QR. Asignación balanceada 50/50 a nivel de usuario/orden.
+- **EXP-03 (Condiciones de estudio exploratorio):**
+  - *Límites del grupo:* Organizadores independientes de ferias o actividades culturales en Lima Metropolitana (aforo 50–600 personas) que utilizan por primera vez el panel de creación de eventos de NextHappen, desde escritorio o móvil, sin instrucciones previas paso a paso.
+
+### 8.2.5. Scale Calculations and Decisions
+
+Para determinar la cantidad de evidencia necesaria se establecieron los parámetros estadísticos recomendados:
+
+- **Nivel de significancia ($\alpha$):** $5\%$ ($0.05$, prueba bilateral, $Z_{1-\alpha/2} = 1.96$) para controlar la probabilidad de error Tipo I (falso positivo).
+- **Potencia estadística ($1 - \beta$):** $80\%$ ($Z_{1-\beta} = 0.84$) como estándar base para controlar el error Tipo II (falso negativo), evaluando también la sensibilidad al $90\%$ ($Z_{1-\beta} = 1.28$).
+- **Fórmula aplicada (comparación de dos proporciones independientes):**
+
+$$n = \frac{\left(Z_{1-\alpha/2}\sqrt{2\bar{p}(1-\bar{p})} + Z_{1-\beta}\sqrt{p_1(1-p_1) + p_2(1-p_2)}\right)^2}{(p_2 - p_1)^2}, \quad \bar{p} = \frac{p_1 + p_2}{2}$$
+
+| Experimento | Línea base ($p_1$) | MDE | Objetivo ($p_2$) | $\alpha$ | $n$ por grupo (80% pot.) | $n$ por grupo (90% pot.) | Decisión de escala práctica |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **EXP-01** | 15% | +8 pp | 23% | 5% | **378 sesiones** | 506 sesiones | En entorno académico sin tráfico masivo orgánico, se ejecuta un piloto controlado de **30 a 50 sesiones por variante** durante 14 días, reportando tamaño de efecto e intervalo de confianza sin sobredimensionar conclusiones estadísticas. |
+| **EXP-02** | 30% | -12 pp | 18% | 5% | **199 tickets** | 266 tickets | Piloto controlado sobre eventos simulados/comunitarios con **mínimo 25 tickets por cohorte**, combinando métricas de validación QR con confirmación en entrevistas To-Be. |
+| **EXP-03** | N/A | N/A | Cualitativo | N/A | **5–8 organizadores** | N/A | Saturación cualitativa (regla de Nielsen para detección de ~85% de problemas de usabilidad en flujos nuevos). |
+
+### 8.2.6. Methods Selection
+
+Se aplicó el criterio de *Simplest Useful Thing* para elegir el método más liviano que permita recolectar evidencia válida sin sobrediseñar la infraestructura, diferenciando el **objeto de investigación** (pregunta/hipótesis) del **método** (técnica de ejecución):
+
+| Experimento | Objeto de investigación | Método seleccionado | Justificación |
+|---|---|---|---|
+| **EXP-01** | Impacto de filtros rápidos sobre el mapa en `DBM-01` | **Prueba A/B controlada** en el frontend Vue.js mediante *feature flag* liviano | Permite comparar ambas variantes bajo las mismas condiciones de catálogo y horario sin alterar el backend. |
+| **EXP-02** | Impacto del recordatorio 24 h antes en `DBM-03` | **Experimento controlado por cohorte** (grupo con envío vs. grupo sin envío) | Aprovecha el módulo de notificaciones/recordatorios ya implementado y la validación real en `POST /api/tickets/validate`. |
+| **EXP-03** | Fricciones en la primera publicación de evento | **Prueba de usabilidad moderada + análisis de embudo por paso** | Al ser exploratoria, observar en vivo dónde duda el organizador entrega mucha más información que una prueba A/B ciega. |
+
+**Reglas de aislamiento y ética experimental:**
+1. **No solapamiento:** ningún usuario participa simultáneamente en dos experimentos que modifiquen el mismo flujo (un participante asignado a EXP-01 no es expuesto a variaciones paralelas en la misma vista de catálogo).
+2. **Principio de no causar daño:** ningún grupo de control queda privado de funcionalidades críticas de acceso (todos los compradores reciben su comprobante y código QR al pagar; EXP-02 únicamente varía el recordatorio adicional de 24 horas). Los datos analíticos se registran con identificadores anónimos de sesión sin exponer nombres ni correos en herramientas de terceros.
+
+### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection
+
+Para mantener una recolección económica y alineada con el negocio, cada objetivo analítico se vincula directamente con un KPI, una métrica del catálogo 8.2.2 y un criterio de decisión:
+
+| Objetivo de Negocio (*Goal*) | KPI | Métrica asociada | Criterio de éxito / decisión |
+|---|---|---|---|
+| Acelerar el descubrimiento de eventos y aumentar reservas | Conversión de exploración a checkout | `DBM-01`, `DBM-02` | Si `DBM-01` sube $\ge 8$ pp y `DBM-02` baja $\le 60\text{ s}$, promover la variante B al 100% de usuarios. |
+| Reducir inasistencias en ferias independientes | Tasa de asistencia efectiva validada por QR | `DBM-03`, `DBM-04` | Si `DBM-03` baja $\ge 12$ pp y los reclamos de notificaciones son $\le 5\%$, activar recordatorios por defecto. |
+| Facilitar la adopción de nuevos organizadores | Tasa de publicación exitosa del primer evento | `DBM-05` | Si `DBM-05` es $< 75\%$, simplificar los campos con mayor abandono antes del lanzamiento. |
+
+### 8.2.8. Web and Mobile Tracking Plan
+
+El plan de seguimiento define los eventos mínimos necesarios para alimentar las métricas de la sección 8.2.2 tanto en la aplicación web (Vue.js) como en la aplicación móvil (Flutter) y el backend (.NET):
+
+| Nombre del Evento | Disparador (*Trigger*) | Propiedades Clave | Plataforma | Métrica que alimenta |
+|---|---|---|---|---|
+| `catalog_loaded` | Carga inicial completa de `/events` o pantalla de mapa | `session_id`, `variant_id`, `platform`, `timestamp` | Web (Vue.js) / Mobile (Flutter) | `DBM-02` |
+| `event_filter_applied` | El usuario aplica un filtro de distrito o categoría | `session_id`, `variant_id`, `district`, `category`, `is_quick_filter` | Web (Vue.js) / Mobile (Flutter) | `DBM-01`, `DBM-02` |
+| `event_detail_viewed` | Apertura de la vista de detalle de un evento (`POST /api/metrics/event-view/{eventId}`) | `session_id`, `variant_id`, `event_id`, `source` (`map` \| `list`), `timestamp` | Web / Mobile / Backend | `DBM-01`, `DBM-02` |
+| `checkout_started` | El usuario inicia el proceso de pago (`POST /api/payments/checkout`) | `session_id`, `variant_id`, `event_id`, `ticket_qty` | Web / Mobile / Backend | `DBM-01` |
+| `order_paid` | Confirmación exitosa de la orden (`GET /api/payments/confirm`) | `order_id`, `event_id`, `reminder_cohort` (`control` \| `treatment`) | Backend (.NET) | `DBM-03` |
+| `reminder_opened` | El asistente abre la notificación o enlace del recordatorio 24 h antes | `event_id`, `reminder_cohort`, `channel` (`app` \| `email`), `timestamp` | Web / Mobile | `DBM-04` |
+| `ticket_qr_validated` | Escaneo exitoso del código QR en puerta (`POST /api/tickets/validate`) | `event_id`, `reminder_cohort`, `validated_at` | Mobile (Flutter) / Backend | `DBM-03` |
+| `event_create_started` | El organizador abre el formulario de creación de evento | `organizer_session_id`, `device_type`, `timestamp` | Web (Vue.js) | `DBM-05` |
+| `organizer_event_published` | Publicación confirmada de un evento con al menos una categoría (`POST /api/events`) | `organizer_session_id`, `event_id`, `duration_seconds`, `categories_count` | Web (Vue.js) / Backend | `DBM-05` |
+
+---
 
 ## 8.3. Experimentation
-### 8.3.1. To-Be User Stories.
+
+### 8.3.1. To-Be User Stories
+
+Las siguientes historias de usuario definen los incrementos *To-Be* necesarios para ejecutar los experimentos EXP-01, EXP-02 y EXP-03, incluyendo la instrumentación de eventos del *tracking plan* y el ajuste de mensajes en la landing page.
+
+| Story ID | User | Priority | Epic | Title | Description | Acceptance Criteria |
+|---|---|---|---|---|---|---|
+| **US-TB01** | Asistente | High | Descubrimiento Experimental (EXP-01) | Filtros rápidos sobre el mapa | Como asistente, quiero seleccionar distrito y categoría directamente junto al mapa de eventos para reducir los pasos necesarios al buscar ferias cercanas. | **Given** que el asistente accede al catálogo asignado a la variante experimental,<br>**When** selecciona un distrito y una categoría disponibles,<br>**Then** el sistema actualiza los eventos mostrados y los marcadores en menos de 2 segundos.<br><br>**Given** que el asistente no selecciona ningún filtro,<br>**When** carga el catálogo principal,<br>**Then** el sistema conserva la asignación de variante durante toda la sesión sin alternar vistas. |
+| **US-TB02** | Equipo de Producto | High | Analítica Experimental (EXP-01 / EXP-03) | Instrumentación de eventos del tracking plan | Como equipo de producto, quiero registrar automáticamente los eventos de visualización, filtrado, inicio de checkout y creación de eventos para calcular `DBM-01`, `DBM-02` y `DBM-05`. | **Given** que un usuario navega el catálogo y abre el detalle de un evento,<br>**When** se completa la carga del detalle o inicia el checkout,<br>**Then** el sistema envía el evento correspondiente con `session_id`, `variant_id` y `timestamp` sin incluir datos personales identificables.<br><br>**Given** que el servicio de analítica externo no responde,<br>**When** el usuario ejecuta una reserva,<br>**Then** el flujo transaccional continúa normalmente sin bloquear al usuario. |
+| **US-TB03** | Asistente | High | Asistencia y Recordatorios (EXP-02) | Recordatorio automático 24 h antes con acceso a QR | Como asistente con entrada pagada, quiero recibir un recordatorio automático 24 horas antes del evento con la dirección y acceso directo a mi código QR para no olvidar mi asistencia. | **Given** que existe una orden en estado pagado asignada a la cohorte experimental,<br>**When** faltan 24 horas para el inicio del evento,<br>**Then** el sistema envía un único recordatorio con fecha, dirección del local y enlace al código QR.<br><br>**Given** que el asistente abre el recordatorio recibido,<br>**When** accede a su entrada,<br>**Then** el sistema registra el evento `reminder_opened` para el cálculo de `DBM-04`. |
+| **US-TB04** | Organizador | Medium | Adopción de Organizadores (EXP-03) | Medición de pasos en creación de primer evento | Como equipo de producto, quiero registrar el inicio, tiempo de llenado y finalización de la creación de un evento para identificar en qué etapa abandonan los organizadores nuevos. | **Given** que un organizador abre el flujo de creación de evento,<br>**When** completa o abandona el registro de datos generales y categorías de entrada,<br>**Then** el sistema registra la duración total y el estado de publicación para calcular `DBM-05`. |
+| **US-TB05** | Organizador | Low | Captación To-Be (Landing) | Mensaje orientado a organizadores en Landing Page | Como visitante organizador, quiero identificar desde el inicio de la landing page el beneficio de control de aforo por QR y comisiones reducidas para evaluar si publicar mi feria en NextHappen. | **Given** que un visitante accede a la landing page,<br>**When** visualiza la sección principal y selecciona el acceso para organizadores,<br>**Then** el sistema redirige al portal web conservando el parámetro de origen para seguimiento. |
+
 ### 8.3.2. To-Be Product Backlog
+
+| Orden | Story ID | Título | Experimento | Prioridad | Story Points | Estado | Sprint |
+|---:|---|---|---|---|---:|---|---|
+| 1 | US-TB01 | Filtros rápidos sobre el mapa | EXP-01 | High | 5 | To Do | Sprint 3 (To-Be) |
+| 2 | US-TB02 | Instrumentación de eventos del tracking plan | EXP-01 / EXP-03 | High | 5 | To Do | Sprint 3 (To-Be) |
+| 3 | US-TB03 | Recordatorio automático 24 h antes con acceso a QR | EXP-02 | High | 5 | To Do | Sprint 3 (To-Be) |
+| 4 | US-TB04 | Medición de pasos en creación de primer evento | EXP-03 | Medium | 3 | To Do | Sprint 3 (To-Be) |
+| 5 | US-TB05 | Mensaje orientado a organizadores en Landing Page | Q3 / Landing | Low | 2 | To Do | Sprint 3 (To-Be) |
+
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
+
 #### 8.3.3.1. To-Be Sprint Backlogs
+
+| User Story ID | User Story | WorkItem ID | WorkItem / Task | Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---:|---|---|
+| US-TB01 | Filtros rápidos sobre el mapa | TK-TB01 | Implementación de *feature flag* A/B | Implementar asignación aleatoria 50/50 persistida por sesión (`variant_id`) en el frontend Vue.js. | 2 | Yazid Said | Done |
+| | | TK-TB02 | Barra de filtros rápidos sobre mapa | Integrar selector rápido de distrito y categoría sincronizado con los marcadores del mapa en `/events`. | 3 | Gabriel Rivera | Done |
+| US-TB02 | Instrumentación del tracking plan | TK-TB03 | Eventos de analítica en Web y Mobile | Instrumentar `catalog_loaded`, `event_filter_applied`, `event_detail_viewed` y `checkout_started` en Vue.js y Flutter. | 3 | Alison Arrieta | Done |
+| | | TK-TB04 | Registro en backend de métricas | Extender el registro en `/api/metrics` para correlacionar `variant_id` y `reminder_cohort` sin guardar PII. | 2.5 | Gonzalo Carhuancote | Done |
+| US-TB03 | Recordatorio 24 h antes con QR | TK-TB05 | Programación de recordatorio por cohorte | Configurar envío automático 24 h antes para la cohorte experimental con dirección y enlace al código QR. | 3 | Gabriel Mamani | Done |
+| | | TK-TB06 | Registro de apertura y cruce con QR | Registrar `reminder_opened` y consulta de cruce contra `POST /api/tickets/validate` para `DBM-03`. | 2 | Gonzalo Carhuancote | Done |
+| US-TB04 | Medición de creación de evento | TK-TB07 | Instrumentación del formulario de organizador | Registrar `event_create_started`, errores de validación y `organizer_event_published` con duración. | 2 | Gabriel Rivera | Done |
+| US-TB05 | Ajuste de mensaje en Landing | TK-TB08 | Actualización de bloque para organizadores | Ajustar texto de propuesta de valor para organizadores y parámetro UTM en el enlace hacia la app web. | 1.5 | Alison Arrieta | Done |
+
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
+*(Pendiente de adjuntar capturas del cambio To-Be desplegado en GitHub Pages).*
+
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+*(Pendiente de adjuntar capturas de la variante experimental A/B en Vercel y verificación de eventos en consola/red).*
+
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
+*(Pendiente de adjuntar capturas de la app Flutter con recordatorio/acceso directo a QR y validación de eventos).*
+
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+*(Pendiente de adjuntar capturas del despliegue actualizado en Render, Swagger y logs/métricas del backend).*
+
 #### 8.3.3.6. Team Collaboration Insights
-## 8.3.4. To-Be Validation Interviews
-### 8.3.4.1. Diseño de Entrevistas.
-### 8.3.4.2. Registro de Entrevistas.
+*(Pendiente de adjuntar capturas de GitHub Insights / Commits del Sprint To-Be en los repositorios de Festora).*
+
+#### Matriz de Evaluación Ética y de Impacto
+
+Con el propósito de evaluar de manera crítica los riesgos derivados de la plataforma y de los experimentos ejecutados, evitando decisiones puramente comerciales sin responsabilidad profesional, se elaboró la siguiente matriz sobre las siete dimensiones establecidas:
+
+| Dimensión / Criterio a Evaluar | Identificación de Riesgos e Impactos (Positivos y Negativos) | Evaluación del Impacto (¿A quién afecta y cuál es la magnitud?) | Estrategias de Mitigación y Acciones de Diseño |
+|---|---|---|---|
+| **1. Salud Pública y Seguridad** | **Negativo:** Un error en el control de aforo o duplicidad de códigos QR puede provocar aglomeraciones en casonas o locales pequeños sin salidas amplias. Las alertas con exceso de frecuencia generan fatiga.<br>**Positivo:** La validación digital ordenada reduce colas en vía pública y mejora el control de capacidad del recinto. | **Afectados:** Asistentes y personal de puerta de ferias con aforos de 50 a 600 personas (riesgo físico moderado-alto si se supera el aforo seguro). | Bloqueo transaccional de stock al generar la orden (`Order` + `TicketCategory`), invalidación inmediata del QR tras el primer escaneo en `POST /api/tickets/validate` y límite de un solo recordatorio automático 24 h antes. |
+| **2. Inclusión y Accesibilidad** | **Negativo:** Si los filtros sobre el mapa solo dependen de gestos visuales o colores de pines, personas con baja visión o equipos móviles de gama baja quedan excluidas del descubrimiento.<br>**Positivo:** Centralizar ferias de distritos periféricos acerca oferta cultural a públicos diversos. | **Afectados:** Usuarios con discapacidad visual, daltonismo o dispositivos con conectividad móvil limitada en Lima (impacto moderado-alto en equidad de acceso). | Mantener listado textual equivalente al mapa, etiquetas `aria-*`, contraste conforme a WCAG 2.1 AA, soporte bilingüe (español/inglés) y consultas livianas en `/api/events/public` para redes móviles lentas. |
+| **3. Impacto Social y Cultural** | **Negativo:** Un algoritmo de visibilidad basado únicamente en clics o ventas podría concentrar la atención en ferias de Miraflores y Barranco, invisibilizando colectivos emergentes de otros distritos.<br>**Positivo:** Fortalece redes culturales independientes y reduce la dependencia de algoritmos cerrados de redes sociales. | **Afectados:** Colectivos culturales emergentes y asistentes de distritos fuera del circuito turístico tradicional (impacto social directo). | Permitir filtrado equitativo por distrito y categoría sin penalizar eventos nuevos, además de incluir rotación justa en eventos destacados y reseñas verificadas solo para asistentes reales. |
+| **4. Impacto Económico** | **Negativo:** Comisiones elevadas o fallos en la confirmación de pagos perjudican la liquidez de emprendedores culturales pequeños; una caída del servicio durante una preventa genera pérdida directa de ingresos.<br>**Positivo:** Formaliza la preventa con comisiones accesibles (6%–9%) y reduce pérdidas por *no-shows*. | **Afectados:** Organizadores autogestionados, marcas independientes y compradores (impacto económico moderado-alto para microemprendimientos). | Mantener esquema de comisiones transparente, pruebas de integración y concurrencia sobre órdenes antes de desplegar, y monitoreo continuo en Render/Vercel con opción de *rollback* rápido. |
+| **5. Impacto Ambiental (Antrópico)** | **Negativo:** El envío masivo de consultas innecesarias de telemetría o monitoreo mal configurado incrementa el consumo energético del servidor en la nube.<br>**Positivo:** La digitalización completa de entradas con códigos QR elimina papel de tickets y volantes impresos descartables. | **Afectados:** Entorno urbano de Lima Metropolitana (reducción de residuos sólidos) y consumo energético de infraestructura cloud (impacto bajo-moderado). | Aplicar economía de rastreo (medir solo eventos del *tracking plan*), mantener comprobaciones de disponibilidad livianas sin consultas pesadas a PostgreSQL y usar contenedores Docker compactos. |
+| **6. Enfoque Global** | **Negativo:** Al alojar servicios en infraestructura cloud internacional (Render, Vercel, GitHub), los datos personales de usuarios peruanos transitan por servidores fuera del país bajo distintas jurisdicciones.<br>**Positivo:** Facilita acceso a turistas culturales internacionales mediante internacionalización (i18n). | **Afectados:** Privacidad de asistentes y organizadores locales y extranjeros (impacto alto en cumplimiento normativo). | Comunicación cifrada mediante HTTPS/TLS, autenticación con JWT y OTP/2FA, almacenamiento seguro de contraseñas, anonimización de `session_id` en analítica y cumplimiento de la Ley de Protección de Datos Personales del Perú (Ley N.º 29733). |
+| **7. Revelación de Peligros y Responsabilidad** | **Riesgo:** Detección de una vulnerabilidad que permita falsificar códigos QR, leer datos privados de usuarios o exponer credenciales en un despliegue o experimento A/B. | **Afectados:** Todos los usuarios registrados y organizadores con eventos activos (riesgo alto de seguridad y confianza). | Siguiendo el Código de Ética ACM/IEEE y del CIP, el equipo asume plena responsabilidad: deshabilitar inmediatamente la variante o endpoint afectado, aplicar *rollback*, corregir la vulnerabilidad con pruebas de regresión y comunicar con transparencia a los afectados ante cualquier exposición real de datos. |
+
+### 8.3.4. To-Be Validation Interviews
+
+#### 8.3.4.1. Diseño de Entrevistas
+
+Con el fin de contrastar los resultados cuantitativos de EXP-01, EXP-02 y EXP-03 con la percepción directa de los usuarios sobre la versión *To-Be*, se diseñaron dos guías semiestructuradas (de 10 a 15 minutos por participante):
+
+**Guía para Segmento 1 — Asistentes (validación de EXP-01 y EXP-02)**
+- *Preguntas principales:*
+  1. Al entrar al catálogo de eventos, ¿qué tan claro le resultó ubicar ferias en su distrito utilizando los filtros junto al mapa?
+  2. ¿Cuánto tiempo sintió que le tomó encontrar un evento de su interés y decidir si iniciaba la reserva?
+  3. Respecto al recordatorio recibido antes del evento, ¿la información incluida (dirección y acceso rápido al código QR) le resultó útil o sintió que faltó algún dato?
+  4. ¿En qué medida contar con el recordatorio y el QR a la mano influye en que finalmente asista a un evento que reservó días antes?
+- *Preguntas complementarias:*
+  - ¿Hubo algún momento en que el mapa o los filtros le resultaron confusos en su celular o computadora?
+  - ¿Con cuánta anticipación preferiría recibir el recordatorio (24 h, el mismo día o ambos) sin que le resulte molesto?
+
+**Guía para Segmento 2 — Organizadores independientes (validación de EXP-03)**
+- *Preguntas principales:*
+  1. Durante la publicación de su primer evento con categorías de entradas y stands, ¿en qué campo o paso tuvo que detenerse o dudar?
+  2. Comparando este proceso con la forma en que hoy difunde sus ferias (redes sociales y formularios manuales), ¿el tiempo invertido le parece razonable?
+  3. ¿Qué información adicional esperaría ver confirmada inmediatamente después de publicar el evento?
+- *Preguntas complementarias:*
+  - ¿Prefiere crear y editar sus eventos desde computadora o desde el teléfono móvil?
+  - ¿Qué paso eliminaría o simplificaría para animarse a publicar todas sus futuras ediciones en NextHappen?
+
+#### 8.3.4.2. Registro de Entrevistas
+*(Pendiente de completar con las entrevistas reales grabadas en video: nombres, edad, distrito, captura de video, enlace de Microsoft Stream/Clipchamp, timing y resumen por entrevistado).*
+
+---
+
 ## 8.4. Experiment Aftermath & Analysis
+
 ### 8.4.1. Analysis and Interpretation of Results
+*(Pendiente de completar con los resultados reales recolectados al ejecutar EXP-01, EXP-02 y EXP-03 en analítica web/móvil y entrevistas To-Be).*
+
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
+*(Pendiente de actualizar los puntajes de Confianza, Riesgo, Impacto e Interés una vez interpretados los resultados reales de 8.4.1).*
+
+---
+
 ## 8.5. Continuous Learning
+
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+Para institucionalizar el aprendizaje después de cada ciclo experimental, el equipo de Festora aplica un flujo de *Shareback Session* de cinco etapas al concluir la recolección de datos de cada sprint *To-Be*:
+
+```text
+1. Consolidación de evidencia (métricas DBM-01..05 + hallazgos de entrevistas To-Be)
+        ↓
+2. Revisión en sesión grupal (contraste frente a H1 / H0 y métricas guardrail)
+        ↓
+3. Clasificación del resultado (Sostener cambio | Iterar diseño | Descartar variante)
+        ↓
+4. Actualización del Question Backlog (ajuste de Confianza y nuevas preguntas emergentes)
+        ↓
+5. Registro de decisión y siguiente acción (promoción en pipeline o nuevo Experiment Card)
+```
+
+En cada sesión se documenta qué se aprendió, si la evidencia fue suficiente para refutar $H_0$, qué dudas nuevas surgieron y cuál es el responsable de aplicar la decisión en el repositorio correspondiente (landing, frontend web, backend o app móvil). *(Los acuerdos concretos del ciclo actual se incorporan al cerrar la sección 8.4.1).*
+
+---
+
 ## 8.6. To-Be Software Platform Pre-launch
+
 ### 8.6.1. About-the-Product Intro Video
-## 8.6.2. Resumen usando Gees
-## FrameWork
+*(Pendiente de adjuntar captura de portada y enlace al video About-the-Product en Microsoft Stream / YouTube).*
+
+### 8.6.2. Resumen usando GEES Framework
+*(Pendiente de completar con el resumen final consolidado tras obtener los resultados de 8.4.1).*
 ---
 
 # Avance de Conclusiones

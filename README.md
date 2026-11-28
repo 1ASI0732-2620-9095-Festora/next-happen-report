@@ -3236,6 +3236,71 @@ El proceso completo de Continuous Deployment para NextHappen puede representarse
 
 Este flujo permite que el proceso de publicación de NextHappen sea repetible, controlado y menos dependiente de tareas manuales.
 
+## 7.4 Continuous Monitoring
+### 7.4.1. Tools and Practices
+
+En NextHappen, el monitoreo continuo se enfoca en observar cómo se comporta la plataforma una vez desplegada en producción, sin duplicar las pruebas automatizadas descritas en la sección 6.1 ni el análisis estático cubierto en la sección 6.2. El seguimiento se distribuye según las plataformas donde corre cada componente: para la API REST en ASP.NET Core (`next-happen-backend.onrender.com`), desplegada como contenedor Docker mediante `render.yaml`, el equipo revisa desde el panel de **Render** el estado del servicio, el historial de despliegues, el consumo de recursos y los logs de ejecución en tiempo real; para la aplicación web en Vue.js (`next-happen-frontend-pi.vercel.app`), el control se realiza desde el panel de **Vercel** mediante sus vistas de despliegues, logs y observabilidad básica; mientras que la landing page estática alojada en **GitHub Pages** se verifica a partir del estado de sus publicaciones en el repositorio.
+
+Como práctica operativa, la comprobación de disponibilidad del backend se mantiene separada de los flujos transaccionales y de negocio —como la autenticación (`/api/auth/*`), el checkout de pagos (`/api/payments/*`), la validación de entradas QR (`/api/tickets/validate`) o el registro de métricas de eventos (`/api/metrics`)— con el fin de confirmar que el servicio responde sin sobrecargar PostgreSQL ni exponer datos de asistentes u organizadores. Esta misma frontera diferencia un incidente técnico de las notificaciones propias del producto: los avisos de operación indican al equipo que la API o el frontend dejaron de responder o arrojan errores de ejecución, mientras que las notificaciones y recordatorios internos de NextHappen están dirigidos únicamente a los usuarios ante cambios de horario, sede o eventos próximos. Para el alcance de esta entrega no se cuenta con un monitor sintético externo ni con un stack de observabilidad dedicada (como Prometheus, Grafana o canales de alerta en Discord/Slack), por lo que la revisión operativa se centraliza directamente en los paneles de Render y Vercel.
+
+### 7.4.2. Monitoring Pipeline Components
+
+El flujo de monitoreo en producción articula tres capas según el proveedor donde se ejecuta cada parte de NextHappen. En el origen se encuentran el contenedor Docker de la API ASP.NET Core desplegado en **Render** (`next-happen-backend.onrender.com`), la aplicación web Vue.js publicada en **Vercel** (`next-happen-frontend-pi.vercel.app`) y la landing page estática en **GitHub Pages**.
+
+Sobre estos servicios actúa la capa de recolección nativa de cada plataforma: Render captura de forma continua la salida estándar (`stdout` y `stderr`) del proceso .NET, el estado de arranque del contenedor definido en `render.yaml`, los reinicios y el uso básico de CPU y memoria; Vercel registra el estado de cada publicación (`Ready` o fallida), el volumen de solicitudes en la CDN y los registros de ejecución en sus vistas de *Logs* y *Observability*; mientras que GitHub Pages conserva el estado de compilación y publicación estática del repositorio. Finalmente, la capa de visualización se centraliza en los paneles web de Render y Vercel, desde donde el equipo revisa errores HTTP (`4xx`/`5xx`), excepciones del backend o incidencias tras un despliegue sin necesidad de acceder por SSH. Al mantener la verificación de disponibilidad desacoplada de rutas críticas como `/api/payments/*` o `/api/tickets/validate`, el monitoreo no introduce carga innecesaria sobre PostgreSQL.
+
+### 7.4.3. Alerting Pipeline Components
+
+La detección de incidentes en esta entrega se apoya en las condiciones de fallo que evalúan directamente las plataformas de despliegue, diferenciando entre problemas de infraestructura y errores funcionales. En **Render**, una caída del contenedor, un fallo en el despliegue de la imagen Docker o un error de inicio de la API (por ejemplo, variables de entorno incompletas o pérdida de conexión con PostgreSQL) cambia el estado del servicio e impide que la versión defectuosa reemplace a la anterior. En **Vercel**, los errores de compilación del proyecto Vue.js o fallos en la publicación quedan marcados en el historial de *Deployments*, manteniendo activa la última versión estable y habilitando la opción de *Instant Rollback* desde el panel.
+
+Por el alcance de esta entrega, todavía no se han configurado reglas basadas en umbrales personalizados (como latencia p95 o porcentaje de errores `5xx` por minuto en Prometheus o Alertmanager) ni sondas externas tipo UptimeRobot. Las señales operativas relevantes se identifican mediante el estado del servicio en Render y Vercel y la revisión de logs posteriores a cada liberación, evitando mezclar estas incidencias técnicas con las alertas funcionales que el sistema genera para los asistentes sobre cambios de horario o cancelaciones de eventos.
+
+### 7.4.4. Notification Pipeline Components
+
+En el plano operativo, la entrega de avisos al equipo de desarrollo funciona a través de los canales nativos de las plataformas vinculadas a los repositorios de Festora: las notificaciones por correo electrónico y los indicadores de estado en panel que emiten **Render**, **Vercel** y **GitHub** cuando falla un despliegue, se interrumpe un servicio o se detecta un error en la publicación de la landing page. Con ello, los responsables del backend o del frontend toman conocimiento del incidente y pueden inspeccionar el registro del commit asociado antes de aplicar una corrección o revertir el cambio.
+
+No existe por el momento una integración con webhooks hacia Discord, Slack o herramientas de guardia como PagerDuty. Asimismo, este canal de notificación técnica se mantiene completamente separado del módulo de notificaciones y recordatorios de NextHappen (historias US29 y US30), cuya única función es informar a los usuarios finales sobre eventos próximos o modificaciones realizadas por los organizadores.
+
+## 8.1. Experiment Planning
+
+### 8.1.1. As-Is Summary.
+### 8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims.
+### 8.1.3. Experiment-Ready Questions.
+### 8.1.4. Question Backlog.
+### 8.1.5. Experiment Cards.
+
+## 8.2. Experiment Design
+### 8.2.1. Hypotheses.
+### 8.2.2. Domain Business Metrics
+### 8.2.3. Measures.
+### 8.2.4. Conditions.
+### 8.2.5. Scale Calculations and Decisions.
+### 8.2.6. Methods Selection.
+### 8.2.7. Data Analytics: Goals, KPIs and Metrics Selection.
+### 8.2.8. Web and Mobile Tracking Plan.
+
+## 8.3. Experimentation
+### 8.3.1. To-Be User Stories.
+### 8.3.2. To-Be Product Backlog
+### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
+#### 8.3.3.1. To-Be Sprint Backlogs
+#### 8.3.3.2. Implemented To-Be Landing Page Evidence
+#### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+#### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
+#### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+#### 8.3.3.6. Team Collaboration Insights
+## 8.3.4. To-Be Validation Interviews
+### 8.3.4.1. Diseño de Entrevistas.
+### 8.3.4.2. Registro de Entrevistas.
+## 8.4. Experiment Aftermath & Analysis
+### 8.4.1. Analysis and Interpretation of Results
+### 8.4.2. Re-scored and Re-prioritized Question Backlog
+## 8.5. Continuous Learning
+### 8.5.1. Shareback Session Artifacts: Learning Workflow
+## 8.6. To-Be Software Platform Pre-launch
+### 8.6.1. About-the-Product Intro Video
+## 8.6.2. Resumen usando Gees
+## FrameWork
 ---
 
 # Avance de Conclusiones

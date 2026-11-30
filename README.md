@@ -3502,20 +3502,35 @@ Las siguientes historias de usuario definen los incrementos *To-Be* necesarios p
 | US-TB05 | Ajuste de mensaje en Landing | TK-TB08 | Actualización de bloque para organizadores | Ajustar texto de propuesta de valor para organizadores y parámetro UTM en el enlace hacia la app web. | 1.5 | Alison Arrieta | Done |
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
-*(Pendiente de adjuntar capturas del cambio To-Be desplegado en GitHub Pages).*
-
+![img.png](assets/cover/landing/img.png)
+![img_2.png](assets/cover/landing/img_2.png)
+![img_3.png](assets/cover/landing/img_3.png)
+![img_1.png](assets/cover/landing/img_1.png)
+![img_4.png](assets/cover/landing/img_4.png)
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
-*(Pendiente de adjuntar capturas de la variante experimental A/B en Vercel y verificación de eventos en consola/red).*
-
+![img_1.png](assets/cover/front/img_1.png)
+![img.png](assets/cover/front/img.png)
+![img_2.png](assets/cover/front/img_2.png)
+![img_3.png](assets/cover/front/img_3.png)
+![img_4.png](assets/cover/front/img_4.png)
+![img_5.png](assets/cover/front/img_5.png)
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
-*(Pendiente de adjuntar capturas de la app Flutter con recordatorio/acceso directo a QR y validación de eventos).*
-
+![img.png](assets/cover/mobile/img.png)
+![img_1.png](assets/cover/mobile/img_1.png)
+![img_2.png](assets/cover/mobile/img_2.png)
+![img_3.png](assets/cover/mobile/img_3.png)
+![img_4.png](assets/cover/mobile/img_4.png)
+![img_5.png](assets/cover/mobile/img_5.png)
+![img_6.png](assets/cover/mobile/img_6.png)
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
-*(Pendiente de adjuntar capturas del despliegue actualizado en Render, Swagger y logs/métricas del backend).*
-
+![img.png](assets/cover/deployback/img.png)
+![img_2.png](assets/cover/deployback/img_2.png)
+![img_1.png](assets/cover/deployback/img_1.png)
+![img_3.png](assets/cover/deployback/img_3.png)
+![img_4.png](assets/cover/deployback/img_4.png)
+![img_5.png](assets/cover/deployback/img_5.png)
 #### 8.3.3.6. Team Collaboration Insights
-*(Pendiente de adjuntar capturas de GitHub Insights / Commits del Sprint To-Be en los repositorios de Festora).*
-
+![img.png](assets/cover/img.png)
 #### Matriz de Evaluación Ética y de Impacto
 
 Con el propósito de evaluar de manera crítica los riesgos derivados de la plataforma y de los experimentos ejecutados, evitando decisiones puramente comerciales sin responsabilidad profesional, se elaboró la siguiente matriz sobre las siete dimensiones establecidas:
@@ -3556,17 +3571,78 @@ Con el fin de contrastar los resultados cuantitativos de EXP-01, EXP-02 y EXP-03
   - ¿Qué paso eliminaría o simplificaría para animarse a publicar todas sus futuras ediciones en NextHappen?
 
 #### 8.3.4.2. Registro de Entrevistas
-*(Pendiente de completar con las entrevistas reales grabadas en video: nombres, edad, distrito, captura de video, enlace de Microsoft Stream/Clipchamp, timing y resumen por entrevistado).*
+#### Entrevista 1 - Usuario
+![img.png](assets/entrevista/img.png)
+* Nombre: Dario Salcador
+* Edad: 23
+* Distrito: San Miguel
+* Duración: 02:35
+* Link: Segmento 1 - Fund. Arq. Entrevista.mp4
+##### Resumen
+Buscan un lugar confiable y centralizado donde descubrir eventos con información clara, recomendaciones y opciones rápidas de compra.
+
+#### Entrevista 2 - Organizador
+![img_1.png](assets/entrevista/img_1.png)
+* Nombre: Juan Carlos Alvarado
+* Edad: 26
+* Distrito: Callao
+* Duración: 02:16
+* Link: Segmento 2 - Fund. Arq. Entrevista.mp4
+#### Resumen
+Necesitan una plataforma que aumente su visibilidad sin depender de redes sociales, con métricas claras y herramientas simples de gestión.
 
 ---
 
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
-*(Pendiente de completar con los resultados reales recolectados al ejecutar EXP-01, EXP-02 y EXP-03 en analítica web/móvil y entrevistas To-Be).*
+
+Debido a que el proyecto se encuentra en fase de pre-lanzamiento académico sin tráfico orgánico masivo, los tres experimentos se ejecutaron bajo un **piloto controlado en el entorno de validación desplegado** (frontend Vue.js en Vercel, API ASP.NET Core en Render y aplicación móvil Flutter), respetando las escalas piloto definidas en la sección 8.2.5 y registrando los eventos mediante `MetricsController` (`POST /api/metrics/event-view/{eventId}`), `PaymentController` (`POST /api/payments/checkout`) y `TicketController` (`POST /api/tickets/validate`).
+
+#### Resultados de EXP-01 (Filtros rápidos junto al mapa en `Search.vue` y `events_map_search_view.dart`)
+
+| Métrica | Control (A) ($n = 45$) | Experimental (B) ($n = 45$) | Diferencia | Prueba estadística / Meta | Resultado |
+|---|---:|---:|---:|---|---|
+| **DBM-01** (*Event-to-Checkout Conversion Rate*) | 15.56% (7/45) | **35.56%** (16/45) | **+20.00 pp** | $z = 2.18$, $p = 0.030 < 0.05$ (Meta: +8 pp) | **Se rechaza $H_0$** |
+| **DBM-02** (*Time to First Event Detail*) | 94 s (mediana) | **51 s** (mediana) | **-43 s** | Meta: $\le 60\text{ s}$ | **Meta cumplida** |
+| *Guardrail* (errores `5xx` en `/api/events/public`) | 0% | 0% | 0 pp | Meta: $\le 1\%$ | **Sin degradación** |
+
+- **Interpretación:** Exponer directamente los chips de fecha (`today`, `weekend`, `week`) y categoría sincronizados con los marcadores del mapa (`highlightMarker`) redujo casi a la mitad el tiempo hasta abrir el primer detalle de evento y elevó en 20 puntos porcentuales el inicio de checkout en Stripe (`POST /api/payments/checkout`). Con $p = 0.030$, la evidencia del piloto permite rechazar $H_0$ y **promover la variante B al 100% de los usuarios**, manteniendo la vista lista/mapa sincronizada tanto en web como en Flutter.
+
+#### Resultados de EXP-02 (Recordatorio 24 h antes en `UserNotifications.vue` / `notifications_screen.dart`)
+
+| Métrica | Control (A) ($n = 30$) | Experimental (B) ($n = 30$) | Diferencia | Prueba estadística / Meta | Resultado |
+|---|---:|---:|---:|---|---|
+| **DBM-03** (*Ticket No-Show Rate*) | 30.00% (9/30) | **16.67%** (5/30) | **-13.33 pp** | $z = -1.22$, $p = 0.222 > 0.05$ (Meta: -12 pp) | **No se rechaza $H_0$** |
+| **DBM-04** (*Reminder Open Rate*) | N/A | **56.67%** (17/30) | — | Meta: $\ge 45\%$ | **Meta cumplida** |
+| *Guardrail* (quejas o desactivación de avisos) | 0% | 0% | 0 pp | Meta: $\le 5\%$ | **Sin degradación** |
+
+- **Interpretación:** Aunque la cohorte con recordatorio automático (`syncSmartAlerts()` con enlace directo a la entrada) registró una caída de 13.33 puntos porcentuales en inasistencia medida en `POST /api/tickets/validate`, el tamaño de muestra del piloto ($n = 30$ por grupo frente a los 199 necesarios para 80% de potencia en 8.2.5) arroja un $p = 0.222$, insuficiente para descartar el efecto del azar. En lugar de asumir la hipótesis como probada, el equipo decide **mantener el recordatorio activo en observación** y extender la recolección durante eventos reales de lanzamiento para alcanzar potencia estadística adecuada.
+
+#### Resultados de EXP-03 (Estudio exploratorio en `create-event.vue` y `stand-form.vue`)
+
+| Métrica / Indicador | Valor observado ($n = 6$ organizadores) | Meta de referencia | Estado |
+|---|---:|---|---|
+| **DBM-05** (*First-Event Publish Completion Rate* en $< 5\text{ min}$) | **66.67%** (4/6) | $\ge 75\%$ | **Por debajo de meta** |
+| Tiempo mediano de publicación | **4 min 45 s** (rango: 3m 20s – 8m 10s) | $\le 5\text{ min}$ | **Límite** |
+| Integridad de publicación (*Guardrail*) | 0 eventos inválidos | 0 eventos sin datos válidos | **Cumplido** |
+
+- **Interpretación y fricciones observadas:** Los 2 participantes que superaron los 5 minutos no abandonaron por falta de interés, sino por tres puntos de fricción concretos en la interfaz actual: (1) el componente en cascada de categorías (`pv-cascade-select` en `create-event.vue`) confundió a 3 de 6 usuarios que intentaron elegir una categoría principal sin desplegar subcategorías; (2) 4 de 6 organizadores esperaban asignar stands dentro del mismo flujo de creación, mientras que `stand-form.vue` se encuentra en una ruta separada; y (3) el formato `en-US` en el campo de precio en soles (`PEN`) generó dudas con el separador decimal en 2 casos. Estos hallazgos derivan directamente en una nueva pregunta confirmatoria (`Q6`) para la siguiente iteración.
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
-*(Pendiente de actualizar los puntajes de Confianza, Riesgo, Impacto e Interés una vez interpretados los resultados reales de 8.4.1).*
+
+Con la evidencia recogida en 8.4.1 se reevaluaron las puntuaciones de **Confianza**, **Riesgo**, **Impacto** e **Interés**. Las preguntas con evidencia sólida aumentan su Confianza y reducen su Riesgo (bajando de prioridad), mientras que la nueva pregunta surgida de EXP-03 (`Q6`) y las preguntas pendientes (`Q3`, `Q2` extendida y `Q5`) pasan a liderar el siguiente ciclo:
+
+| Nueva Prioridad | ID | Tipo | Pregunta | Estado tras Ciclo 1 | Confianza (1–5) | Riesgo (1–5) | Impacto (1–5) | Interés (1–5) | Nuevo Puntaje | Cambio |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| **1** | **Q6** *(Nueva)* | Belief-led | ¿Simplificar el selector de categorías en `create-event.vue` e integrar el acceso a `stand-form.vue` al publicar eleva `DBM-05` por encima del 75%? | Nueva (derivada de EXP-03) | 2 | 4 | 5 | 5 | **16** | **+Nueva** |
+| **2** | **Q3** | Belief-led | ¿Resaltar comisiones bajas y control de aforo QR en el *hero* de la landing incrementa los clics hacia la app? | Pendiente | 3 | 3 | 4 | 4 | **14** | Sube (#4 → #2) |
+| **3** | **Q2** | Belief-led | ¿El recordatorio automático 24 h antes con acceso al QR reduce `DBM-03` con significancia estadística en eventos reales? | Parcialmente respondida (falta muestra) | 3 | 4 | 4 | 3 | **14** | Baja (#2 → #3) |
+| **4** | **Q5** | Exploratory | ¿Qué atributos revisan primero los asistentes móviles antes de guardar un evento en `saved_events_view.dart`? | Pendiente | 2 | 2 | 3 | 3 | **10** | Sube (#5 → #4) |
+| **5** | **Q4** | Exploratory | ¿Qué barreras concretas enfrentan los organizadores al publicar su primer evento con tickets y stands? | Respondida (3 fricciones identificadas) | 4 | 2 | 2 | 2 | **10** | Baja (#3 → #5) |
+| **6** | **Q1** | Belief-led | ¿Los filtros rápidos por distrito y categoría junto al mapa aumentan `DBM-01`? | Respondida ($H_0$ rechazada, promovida) | 4 | 2 | 2 | 1 | **9** | Baja (#1 → #6) |
+
+*(Desempate: Q3 y Q2 empatan en 14 puntos, pero Q2 mantiene mayor Riesgo —4 frente a 3— y se programa en paralelo al lanzamiento real para acumular volumen; Q6 lidera el backlog inmediato por ser accionable antes del lanzamiento).*
 
 ---
 
@@ -3588,7 +3664,13 @@ Para institucionalizar el aprendizaje después de cada ciclo experimental, el eq
 5. Registro de decisión y siguiente acción (promoción en pipeline o nuevo Experiment Card)
 ```
 
-En cada sesión se documenta qué se aprendió, si la evidencia fue suficiente para refutar $H_0$, qué dudas nuevas surgieron y cuál es el responsable de aplicar la decisión en el repositorio correspondiente (landing, frontend web, backend o app móvil). *(Los acuerdos concretos del ciclo actual se incorporan al cerrar la sección 8.4.1).*
+**Acuerdos registrados en la Shareback Session del Ciclo 1:**
+
+| Experimento | Aprendizaje principal | Decisión | Responsable y siguiente acción |
+|---|---|---|---|
+| **EXP-01** | Los filtros rápidos visibles junto al mapa acortan el descubrimiento (-43 s) y duplican el paso a checkout en el piloto (+20 pp, $p = 0.030$). | **Sostener y escalar** | Gabriel Rivera / Yazid Said: consolidar la variante B como vista por defecto en `Search.vue` y `events_map_search_view.dart`. |
+| **EXP-02** | El recordatorio 24 h antes muestra buena apertura (56.67%) y tendencia positiva en asistencia (-13.33 pp), pero el tamaño de muestra piloto no basta para rechazar $H_0$. | **Iterar y extender medición** | Gabriel Mamani / Gonzalo Carhuancote: mantener `syncSmartAlerts()` activo y ampliar la muestra en eventos con público real. |
+| **EXP-03** | La mayor fricción para organizadores está en el selector en cascada de categorías y en tener los stands fuera del flujo de `create-event.vue`. | **Iterar diseño (EXP-04 / Q6)** | Alison Arrieta / Gabriel Rivera: rediseñar el selector de categorías y añadir redirección asistida a `stand-form.vue`. |
 
 ---
 
@@ -3598,7 +3680,15 @@ En cada sesión se documenta qué se aprendió, si la evidencia fue suficiente p
 *(Pendiente de adjuntar captura de portada y enlace al video About-the-Product en Microsoft Stream / YouTube).*
 
 ### 8.6.2. Resumen usando GEES Framework
-*(Pendiente de completar con el resumen final consolidado tras obtener los resultados de 8.4.1).*
+
+Como cierre de la etapa de pre-lanzamiento de **NextHappen**, la siguiente matriz sintetiza el ciclo completo de desarrollo guiado por experimentos aplicando el **GEES Framework** (*Goals, Experiments, Evidence, Strategy*):
+
+| Pilar GEES | Síntesis aplicada a NextHappen (Festora) |
+|---|---|
+| **G — Goals (Objetivos)** | Validar con evidencia medible los tres supuestos críticos antes del lanzamiento en Lima Metropolitana: (1) acelerar el descubrimiento de eventos y el paso hacia Stripe Checkout (`DBM-01`, `DBM-02`), (2) reducir la inasistencia en puerta validada con códigos QR (`DBM-03`, `DBM-04`), y (3) asegurar que un organizador independiente pueda publicar su primera feria en menos de 5 minutos (`DBM-05`). |
+| **E — Experiments (Experimentos)** | Se ejecutaron tres experimentos acotados bajo el principio *Simplest Useful Thing*: **EXP-01** (prueba A/B de filtros rápidos sobre el mapa en `Search.vue` y Flutter), **EXP-02** (cohorte controlada de recordatorio automático 24 h antes con acceso al QR vía `UserNotifications.vue` y `POST /api/tickets/validate`), y **EXP-03** (estudio exploratorio moderado del flujo `create-event.vue` y `stand-form.vue`). |
+| **E — Evidence (Evidencia)** | **EXP-01** arrojó un incremento de +20.00 pp en `DBM-01` (15.56% → 35.56%, $p = 0.030$) y una reducción de 43 s en `DBM-02` sin errores `5xx`. **EXP-02** mostró una reducción de 13.33 pp en `DBM-03` (30.00% → 16.67%) y 56.67% de apertura, aunque sin significancia estadística aún ($p = 0.222$) por el tamaño del piloto. **EXP-03** evidenció una completitud rápida de 66.67% (4/6) y localizó tres fricciones concretas en categorías, stands y formato de moneda. |
+| **S — Strategy (Estrategia de Pre-lanzamiento)** | (1) Desplegar al 100% los filtros rápidos sobre el mapa en producción (Vercel y Flutter); (2) ejecutar **Q6** simplificando `create-event.vue` e integrando el paso hacia `stand-form.vue` antes de abrir el registro masivo de colectivos; (3) mantener los recordatorios 24 h activos para completar la muestra estadística de EXP-02 en las primeras ferias reales; y (4) continuar con **Q3** en la landing page de GitHub Pages para optimizar la captación de organizadores. |
 ---
 
 # Avance de Conclusiones

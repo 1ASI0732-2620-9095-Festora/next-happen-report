@@ -3834,7 +3834,7 @@ Integración Continua
              ▼         ▼
         Versión     Rollback
         estable
-
+```text
 
 <div style="page-break-after: always;"></div>
 

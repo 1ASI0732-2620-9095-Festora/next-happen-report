@@ -51,8 +51,8 @@ Said Conde, Yazid (u202312348)
 
 # Registro de Versiones del Informe
 
-| Versión | Fecha | Autor | Descripción de modificación |
-|---|---|---|---|
+| Versión  | Fecha      | Autor | Descripción de modificación |
+|----------|------------|---|---|
 | **v1.0** | 05/09/2026 | Carhuancote Domínguez, Gonzalo Alonso | Estructuración inicial del repositorio del informe y redacción preliminar del Capítulo I (Startup Profile y Solution Profile). |
 | **v1.1** | 12/09/2026 | Arrieta Quispe, Alison Jimena | Elaboración del Capítulo II: Needfinding, diseño y análisis de entrevistas, User Personas y As-Is Scenario Mapping. |
 | **v1.2** | 18/09/2026 | Mamani Marca, Gabriel Cristian | Redacción del Capítulo III: Definición de Epics, User Stories con criterios de aceptación en Gherkin y Product Backlog inicial. |
@@ -61,6 +61,11 @@ Said Conde, Yazid (u202312348)
 | **v1.5** | 02/10/2026 | Said Conde, Yazid | Refactorización de User Stories, ordenamiento de dependencias en el Product Backlog y corrección de rutas de imágenes de soporte. |
 | **v1.6** | 04/10/2026 | Said Conde, Yazid | Incorporación del Capítulo VII: DevOps Practices, definición de pipeline de Continuous Deployment y componentes de despliegue. |
 | **v2.0** | 05/10/2026 | Carhuancote Domínguez, Gonzalo Alonso | Incorporación del Capítulo VI: Product Verification & Validation (Unit Tests, Integration Tests, BDD, Pruebas de Sistema, Análisis Estático y Auditorías UX). Actualización de Student Outcome (AV2), Conclusiones y Bibliografía bajo formato APA 7ma edición para la Entrega 2. |
+| **v3.0** | 28/11/2026 | Mamani Marca, Gabriel Cristian | Incorporación de la sección 7.4 (Continuous Monitoring: Tools and Practices, Monitoring, Alerting y Notification Pipeline Components) sobre Render, Vercel y GitHub Pages, junto con evidencias de despliegue y entrevistas. |
+| **v3.1** | 28/11/2026 | Carhuancote Domínguez, Gonzalo Alonso | Elaboración del Capítulo VIII (8.1 Experiment Planning y 8.2 Experiment Design): As-Is Summary, Raw Material, Experiment-Ready Questions, Question Backlog, Experiment Cards, Hipótesis, Domain Business Metrics y cálculos de escala estadística. |
+| **v3.2** | 29/11/2026 | Rivera Ayala, Gabriel Alejandro | Redacción de las secciones 8.2.8 (Web and Mobile Tracking Plan) y 8.3 (To-Be User Stories, To-Be Product Backlog, To-Be Sprint Backlogs y diseño de entrevistas To-Be). |
+| **v3.3** | 29/11/2026 | Said Conde, Yazid | Incorporación de la Matriz de Evaluación Ética y de Impacto (7 dimensiones del Anexo F) y consolidación de la sección 8.5.1 (Shareback Session Artifacts: Learning Workflow). |
+| **v3.4** | 30/11/2026 | Arrieta Quispe, Alison Jimena | Redacción de 8.4 (Analysis and Interpretation of Results y Re-scored Question Backlog), 8.6.2 (Resumen usando GEES Framework), actualización completa de la tabla de contenido y cierre de Student Outcome (AV1, TP, AV2 y TF). |
 
 
 <div style="page-break-after: always;"></div>
@@ -68,7 +73,7 @@ Said Conde, Yazid (u202312348)
 
 # Contenido
 
-[**Student Outcome**](student-outcome.md)
+[**Student Outcome**](#student-outcome)
 
 [**Capítulo I: Introducción**](chapters/chapter1.md)
 
@@ -151,17 +156,20 @@ Said Conde, Yazid (u202312348)
 
 [**Capítulo V: Product Implementation**](chapters/chapter5.md)
 
-- [5.1. Software Configuration Management](chapters/chapter5.md#51-style-guidelines)
-  - [5.1.1. General Style Guidelines](chapters/chapter5.md#511-general-style-guidelines)
-  - [5.1.2. Web, Mobile and IoT Style Guidelines](chapters/chapter5.md#512-web-mobile-and-iot-style-guidelines)
-- [5.2. Product Implementation & Deployment](chapters/chapter5.md#52-product-implementation-&-deployment)
-  - [5.2.1. Sprint Backlogs](chapters/chapter5.md#521-sprint-backlogs)
-  - [5.2.2. Implemented Landing Page Evidence](chapters/chapter5.md#522-implemented-landing-page-evidence)
-  - [5.2.3. Implemented Frontend-Web Application Evidence](chapters/chapter5.md#523-implemented-frontend-web-application-evidence)
-  - [5.2.4. Implemented Native-Mobile Application Evidence](chapters/chapter5.md#524-implemented-native-mobile-application-evidence)
-  - [5.2.5. Implemented RESTful API and/or Serverless Backend Evidence](chapters/chapter5.md#525-implemented-restful-api-andor-serverless-backend-evidence)
-  - [5.2.6. RESTful API documentation](chapters/chapter5.md#526-restful-api-documentation)
-  - [5.2.7. Team Collaboration Insights](chapters/chapter5.md#527-team-collaboration-insights)
+- [5.1. Software Configuration Management](chapters/chapter5.md#51-software-configuration-management)
+  - [5.1.1. Software Development Environment Configuration](chapters/chapter5.md#511-software-development-environment-configuration)
+  - [5.1.2. Source Code Management](chapters/chapter5.md#512-source-code-management)
+  - [5.1.3. Source Code Style Guide & Conventions](chapters/chapter5.md#513-source-code-style-guide--conventions)
+  - [5.1.4. Software Deployment Configuration](chapters/chapter5.md#514-software-deployment-configuration)
+- [5.2. Product Implementation & Deployment](chapters/chapter5.md#52-product-implementation--deployment)
+  - [5.2.1. Sprint Backlogs](chapters/chapter5.md#5211-sprint-backlog-1)
+  - [5.2.2. Implemented Landing Page Evidence](chapters/chapter5.md#5212-implemented-landing-page-evidence)
+  - [5.2.3. Implemented Frontend-Web Application Evidence](chapters/chapter5.md#5213-implemented-frontend-web-application-evidence)
+  - [5.2.4. Acuerdo de Servicio - SaaS](chapters/chapter5.md#5224--acuerdo-de-servicio---saas)
+  - [5.2.5. Implemented Native-Mobile Application Evidence](chapters/chapter5.md#525-implemented-native-mobile-application-evidence)
+  - [5.2.6. Implemented RESTful API and/or Serverless Backend Evidence](chapters/chapter5.md#526-implemented-restful-api-andor-serverless-backend-evidence)
+  - [5.2.7. RESTful API documentation](chapters/chapter5.md#527-restful-api-documentation)
+  - [5.2.8. Team Collaboration Insights](chapters/chapter5.md#528-team-collaboration-insights)
 - [5.3. Video About-the-Product](chapters/chapter5.md#53-video-about-the-product)
 
 [**Capítulo VI: Product Verification & Validation**](chapters/chapter6.md)
@@ -191,18 +199,71 @@ Said Conde, Yazid (u202312348)
     - [6.4.2.3. Contenido de auditoría recibida](chapters/chapter6.md#6423-contenido-de-auditoría-recibida)
     - [6.4.2.4. Resumen de modificaciones para subsanar hallazgos](chapters/chapter6.md#6424-resumen-de-modificaciones-para-subsanar-hallazgos)
 
-[**Capítulo VII: DevOps Practices**](chapters/chapter%20VII.md)
+[**Capítulo VII: DevOps Practices**](#capítulo-vii-devops-practices)
 
-- [7.3. Continuous Deployment](chapters/chapter%20VII.md#73-continuous-deployment)
-  - [7.3.1. Tools and Practices](chapters/chapter%20VII.md#731-tools-and-practices)
-  - [7.3.2. Production Deployment Pipeline Components](chapters/chapter%20VII.md#732-production-deployment-pipeline-components)
+- [7.1. Continuous Integration](#71-continuous-integration)
+  - [7.1.1. Tools and Practices](#711-tools-and-practices)
+  - [7.1.2. Build & Test Suite Pipeline Components](#712-build--test-suite-pipeline-components)
+- [7.2. Continuous Delivery](#72-continuous-delivery)
+  - [7.2.1. Tools and Practices](#721-tools-and-practices)
+  - [7.2.2. Stages Deployment Pipeline Components](#722-stages-deployment-pipeline-components)
+- [7.3. Continuous Deployment](#73-continuous-deployment)
+  - [7.3.1. Tools and Practices](#731-tools-and-practices)
+  - [7.3.2. Production Deployment Pipeline Components](#732-production-deployment-pipeline-components)
+- [7.4. Continuous Monitoring](#74-continuous-monitoring)
+  - [7.4.1. Tools and Practices](#741-tools-and-practices)
+  - [7.4.2. Monitoring Pipeline Components](#742-monitoring-pipeline-components)
+  - [7.4.3. Alerting Pipeline Components](#743-alerting-pipeline-components)
+  - [7.4.4. Notification Pipeline Components](#744-notification-pipeline-components)
 
-[**Conclusiones y recomendaciones**](conclusions.md)
+[**Capítulo VIII: Experiment-Driven Development**](#capítulo-viii-experiment-driven-development)
 
-- [Conclusiones](conclusions.md#conclusiones)
-- [Recomendaciones](conclusions.md#recomendaciones)
+- [8.1. Experiment Planning](#81-experiment-planning)
+  - [8.1.1. As-Is Summary](#811-as-is-summary)
+  - [8.1.2. Raw Material: Assumptions, Knowledge Gaps, Ideas, Claims](#812-raw-material-assumptions-knowledge-gaps-ideas-claims)
+  - [8.1.3. Experiment-Ready Questions](#813-experiment-ready-questions)
+  - [8.1.4. Question Backlog](#814-question-backlog)
+  - [8.1.5. Experiment Cards](#815-experiment-cards)
+- [8.2. Experiment Design](#82-experiment-design)
+  - [8.2.1. Hypotheses](#821-hypotheses)
+  - [8.2.2. Domain Business Metrics](#822-domain-business-metrics)
+  - [8.2.3. Measures](#823-measures)
+  - [8.2.4. Conditions](#824-conditions)
+  - [8.2.5. Scale Calculations and Decisions](#825-scale-calculations-and-decisions)
+  - [8.2.6. Methods Selection](#826-methods-selection)
+  - [8.2.7. Data Analytics: Goals, KPIs and Metrics Selection](#827-data-analytics-goals-kpis-and-metrics-selection)
+  - [8.2.8. Web and Mobile Tracking Plan](#828-web-and-mobile-tracking-plan)
+- [8.3. Experimentation](#83-experimentation)
+  - [8.3.1. To-Be User Stories](#831-to-be-user-stories)
+  - [8.3.2. To-Be Product Backlog](#832-to-be-product-backlog)
+  - [8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle](#833-pipeline-supported-experiment-driven-to-be-software-platform-lifecycle)
+    - [8.3.3.1. To-Be Sprint Backlogs](#8331-to-be-sprint-backlogs)
+    - [8.3.3.2. Implemented To-Be Landing Page Evidence](#8332-implemented-to-be-landing-page-evidence)
+    - [8.3.3.3. Implemented To-Be Frontend-Web Application Evidence](#8333-implemented-to-be-frontend-web-application-evidence)
+    - [8.3.3.4. Implemented To-Be Native-Mobile Application Evidence](#8334-implemented-to-be-native-mobile-application-evidence)
+    - [8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence](#8335-implemented-to-be-restful-api-andor-serverless-backend-evidence)
+    - [8.3.3.6. Team Collaboration Insights](#8336-team-collaboration-insights)
+    - [Matriz de Evaluación Ética y de Impacto](#matriz-de-evaluación-ética-y-de-impacto)
+  - [8.3.4. To-Be Validation Interviews](#834-to-be-validation-interviews)
+    - [8.3.4.1. Diseño de Entrevistas](#8341-diseño-de-entrevistas)
+    - [8.3.4.2. Registro de Entrevistas](#8342-registro-de-entrevistas)
+- [8.4. Experiment Aftermath & Analysis](#84-experiment-aftermath--analysis)
+  - [8.4.1. Analysis and Interpretation of Results](#841-analysis-and-interpretation-of-results)
+  - [8.4.2. Re-scored and Re-prioritized Question Backlog](#842-re-scored-and-re-prioritized-question-backlog)
+- [8.5. Continuous Learning](#85-continuous-learning)
+  - [8.5.1. Shareback Session Artifacts: Learning Workflow](#851-shareback-session-artifacts-learning-workflow)
+- [8.6. To-Be Software Platform Pre-launch](#86-to-be-software-platform-pre-launch)
+  - [8.6.1. About-the-Product Intro Video](#861-about-the-product-intro-video)
+  - [8.6.2. Resumen usando GEES Framework](#862-resumen-usando-gees-framework)
 
-[**Bibliografía**](bibliography.md)
+[**Conclusiones y recomendaciones**](#conclusiones-y-recomendaciones)
+
+- [Conclusiones](#conclusiones)
+- [Recomendaciones](#recomendaciones)
+
+[**Bibliografía**](#bibliografía)
+
+[**Anexos**](#anexos)
 
 
 <div style="page-break-after: always;"></div>
@@ -221,8 +282,8 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 |---|---|---|
-| **4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software** | **Carhuancote Domínguez, Gonzalo Alonso**<br>**AV1:** Participó en la formulación de los antecedentes y delimitación ética del alcance de NextHappen, garantizando que el diseño arquitectónico inicial priorice la protección de datos personales de organizadores y asistentes según la Ley de Protección de Datos Personales.<br>**AV2:** Lideró la definición de políticas de privacidad y términos de servicio bajo el código de ética ACM/IEEE, implementando en el backend la encriptación de credenciales sensibles y asegurando la transparencia en las pruebas unitarias y de integración.<br><br>**Arrieta Quispe, Alison Jimena**<br>**AV1:** Diseñó las entrevistas de necesidad asegurando el consentimiento informado y la confidencialidad de los datos demográficos recolectados de los usuarios participantes.<br>**AV2:** Realizó las pruebas de validación con usuarios respetando protocolos éticos de grabación y anonimización de identidad, además de diseñar la mitigación de fallas de accesibilidad visual (a11y) detectadas en la auditoría.<br><br>**Mamani Marca, Gabriel Cristian**<br>**AV1:** Evaluó la veracidad y trazabilidad de los artefactos de Needfinding frente al código de conducta profesional del CIP, asegurando que no se generen perfiles de usuario artificiales.<br>**AV2:** Implementó pruebas automatizadas de integración para evitar fallos de concurrencia y sobreventa de entradas que perjudiquen económicamente a los asistentes o la reputación del organizador.<br><br>**Rivera Ayala, Gabriel Alejandro**<br>**AV1:** Analizó las restricciones técnicas y legales aplicables a los métodos de pago electrónico para eventos alternativos en Lima, priorizando la seguridad transaccional.<br>**AV2:** Condujo el análisis estático de código con SonarQube para erradicar vulnerabilidades OWASP Top 10 (XSS, SQL Injection) en el frontend y backend, garantizando software seguro y robusto.<br><br>**Said Conde, Yazid**<br>**AV1:** Definió la convención de control de versiones y el flujo GitFlow para asegurar la transparencia, autoría y trazabilidad en el desarrollo colaborativo del informe y código.<br>**AV2:** Implementó los pipelines de integración continua en GitHub Actions y las especificaciones BDD para validar rigurosamente que cada incremento desplegable cumpla con los estándares de calidad prometidos al cliente. | **Conclusiones consolidadas (AV1 + AV2):**<br>El desarrollo de NextHappen evidencia una aproximación responsable a la ingeniería de software, porque parte de una problemática real del ecosistema cultural independiente de Lima y busca atenderla mediante una solución accesible, trazable y éticamente formulada. El equipo definió el alcance, los usuarios y las restricciones tecnológicas antes de avanzar con el diseño y la implementación, considerando aspectos como la protección de la información, la accesibilidad universal, la comunicación oportuna de cambios y la gestión confiable de reservas. Asimismo, durante la etapa de verificación y validación (AV2), la ejecución de pruebas automatizadas, el análisis estático de seguridad y la conducción de auditorías cruzadas transparentes demuestran el compromiso del equipo con la entrega de software confiable, previniendo daños económicos o de privacidad a los usuarios y honrando los códigos de ética profesional de ACM/IEEE y el CIP. |
-| **4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales** | **Carhuancote Domínguez, Gonzalo Alonso**<br>**AV1:** Analizó el impacto económico de las comisiones en plataformas tradicionales frente al modelo accesible de NextHappen para pequeños colectivos culturales de Lima.<br>**AV2:** Evaluó el impacto ambiental de la infraestructura de cómputo en la nube, seleccionando arquitecturas contenerizadas eficientes para minimizar el consumo de recursos de servidor y la huella de carbono.<br><br>**Arrieta Quispe, Alison Jimena**<br>**AV1:** Documentó cómo la falta de visibilidad de eventos independientes limita el desarrollo cultural y social en distritos periféricos de la capital.<br>**AV2:** Lideró la evaluación de accesibilidad (WCAG 2.1 AA) para asegurar que la aplicación web y móvil sea inclusiva para usuarios con diferentes grados de capacidad visual y tecnológica.<br><br>**Mamani Marca, Gabriel Cristian**<br>**AV1:** Evaluó la reducción del uso de papel y volantes impresos al digitalizar el ciclo completo de tickets y folletería mediante códigos QR dinámicos.<br>**AV2:** Condujo la auditoría externa a una startup colega, analizando el impacto de la usabilidad y la claridad de la información en el éxito económico de emprendimientos digitales en el Perú.<br><br>**Rivera Ayala, Gabriel Alejandro**<br>**AV1:** Estimó el beneficio social de centralizar agendas culturales para fortalecer el sentido de comunidad y el turismo cultural local en Lima.<br>**AV2:** Diseñó mecanismos de mitigación para garantizar que los requerimientos de ancho de banda y almacenamiento de la aplicación web sean tolerables para usuarios con conexiones móviles limitadas en el país.<br><br>**Said Conde, Yazid**<br>**AV1:** Analizó el contexto global de soluciones de eventos (Eventbrite, Meetup) y su desconexión con las particularidades operativas de los gestores culturales peruanos.<br>**AV2:** Configuró el pipeline de despliegue continuo con pruebas automatizadas que reducen los tiempos de respuesta y tiempos de inactividad del servicio, minimizando el impacto económico derivado de caídas del sistema durante la venta de entradas. | **Conclusiones consolidadas (AV1 + AV2):**<br>El análisis realizado permite concluir que NextHappen genera impactos positivos tangibles en múltiples dimensiones. En el ámbito social y cultural, democratiza el acceso a eventos alternativos y fortalece la visibilidad de creadores, bandas y colectivos independientes en distritos de Lima con menor cobertura tradicional. En el ámbito económico, fomenta la formalización de ingresos de pequeños gestores culturales mediante una pasarela transparente y esquemas de comisiones justos. En la perspectiva ambiental, la adopción integral de tickets digitales con códigos QR elimina los desperdicios generados por entradas impresas y folletos descartables, mientras que la optimización de código y uso de contenedores disminuye el consumo energético de los servidores en la nube. Finalmente, la observancia de directrices internacionales de accesibilidad (a11y) e internacionalización (i18n) asegura que la solución sea sostenible, escalable y equitativa para toda la sociedad. |
+| **4.c.1 Reconoce responsabilidad ética y profesional en situaciones de ingeniería de software** | **Carhuancote Domínguez, Gonzalo Alonso**<br>**AV1:** Participó en la formulación de los antecedentes y delimitación ética del alcance de NextHappen, garantizando que el diseño arquitectónico inicial priorice la protección de datos personales de organizadores y asistentes según la Ley de Protección de Datos Personales.<br>**TP:** Diseñó la arquitectura backend en ASP.NET Core bajo Bounded Contexts (IAM, Event, Ticket, Engagement) incorporando cifrado de contraseñas con BCrypt, autenticación JWT y verificación en dos pasos (OTP/2FA), asegurando el resguardo de cuentas en la primera entrega funcional.<br>**AV2:** Lideró la definición de políticas de privacidad y términos de servicio bajo el código de ética ACM/IEEE, implementando en el backend la encriptación de credenciales sensibles y asegurando la transparencia en las pruebas unitarias y de integración.<br>**TF:** Formuló el diseño experimental (hipótesis nulas y métricas de dominio) aplicando principios de rigor científico y economía de rastreo en `MetricsController`, evitando recolectar datos personales identificables (PII) durante los experimentos y reportando con honestidad los límites de potencia estadística del piloto.<br><br>**Arrieta Quispe, Alison Jimena**<br>**AV1:** Diseñó las entrevistas de necesidad asegurando el consentimiento informado y la confidencialidad de los datos demográficos recolectados de los usuarios participantes.<br>**TP:** Elaboró los lineamientos de diseño inclusivo, wireframes y prototipos web/móvil respetando la claridad informativa y evitando patrones engañosos (*dark patterns*) en el flujo de reserva de entradas.<br>**AV2:** Realizó las pruebas de validación con usuarios respetando protocolos éticos de grabación y anonimización de identidad, además de diseñar la mitigación de fallas de accesibilidad visual (a11y) detectadas en la auditoría.<br>**TF:** Condujo la interpretación transparente de los resultados experimentales (`8.4.1`), la re-priorización objetiva del Question Backlog (`8.4.2`) y el cierre en GEES Framework (`8.6.2`), reconociendo explícitamente cuándo no existía evidencia suficiente para rechazar $H_0$ (EXP-02) y cuándo el diseño requería mejoras (EXP-03).<br><br>**Mamani Marca, Gabriel Cristian**<br>**AV1:** Evaluó la veracidad y trazabilidad de los artefactos de Needfinding frente al código de conducta profesional del CIP, asegurando que no se generen perfiles de usuario artificiales.<br>**TP:** Redactó las cláusulas del Acuerdo de Servicio SaaS y supervisó la implementación del flujo de emisión y validación de códigos QR para garantizar transparencia en las condiciones de uso y propiedad de los datos de organizadores y compradores.<br>**AV2:** Implementó pruebas automatizadas de integración para evitar fallos de concurrencia y sobreventa de entradas que perjudiquen económicamente a los asistentes o la reputación del organizador.<br>**TF:** Estructuró la práctica de Continuous Monitoring (7.4) separando las comprobaciones de disponibilidad de los endpoints sensibles (`/api/auth/*`, `/api/payments/*`, `/api/tickets/validate`) y diferenciando alertas operativas de notificaciones al usuario, documentando honestamente el alcance real de las herramientas activas (Render y Vercel).<br><br>**Rivera Ayala, Gabriel Alejandro**<br>**AV1:** Analizó las restricciones técnicas y legales aplicables a los métodos de pago electrónico para eventos alternativos en Lima, priorizando la seguridad transaccional.<br>**TP:** Implementó el frontend en Vue.js y la integración con Stripe Checkout respetando validaciones de entrada, manejo seguro de sesiones y separación clara de roles entre asistentes y organizadores.<br>**AV2:** Condujo el análisis estático de código con SonarQube para erradicar vulnerabilidades OWASP Top 10 (XSS, SQL Injection) en el frontend y backend, garantizando software seguro y robusto.<br>**TF:** Definió el Web and Mobile Tracking Plan (`8.2.8`) y las historias To-Be (`8.3.1`) garantizando que la analítica experimental utilice identificadores anónimos de sesión (`session_id`) y que un fallo en telemetría nunca bloquee la compra ni perjudique al usuario.<br><br>**Said Conde, Yazid**<br>**AV1:** Definió la convención de control de versiones y el flujo GitFlow para asegurar la transparencia, autoría y trazabilidad en el desarrollo colaborativo del informe y código.<br>**TP:** Configuró los repositorios de la organización Festora y el despliegue inicial de la Landing Page en GitHub Pages y servicios web, manteniendo protección de secretos fuera del código fuente.<br>**AV2:** Implementó los pipelines de integración continua en GitHub Actions y las especificaciones BDD para validar rigurosamente que cada incremento desplegable cumpla con los estándares de calidad prometidos al cliente.<br>**TF:** Elaboró la Matriz de Evaluación Ética y de Impacto (7 dimensiones del Anexo F) y estableció el flujo de aprendizaje continuo (*Shareback Learning Workflow*), asumiendo el compromiso profesional de revelar y corregir vulnerabilidades o fallas de aforo antes de priorizar metas comerciales. | **Conclusiones consolidadas (AV1 + TP + AV2 + TF):**<br>A lo largo de las cuatro entregas (AV1, TP, AV2 y TF), el desarrollo de NextHappen evidencia una práctica responsable y trazable de la ingeniería de software. Desde el levantamiento ético de requisitos (AV1) y la implementación segura con JWT, Stripe y Acuerdo SaaS (TP), hasta las pruebas automatizadas, análisis estático con SonarQube y auditorías cruzadas (AV2), el equipo priorizó la privacidad y confiabilidad del usuario. Finalmente, en la etapa de monitoreo continuo y experimentación (TF), se consolidó el rigor profesional mediante el diseño de experimentos sin recolección de PII, la separación entre monitoreo operativo y datos transaccionales, la evaluación crítica de riesgos en la Matriz Ética y de Impacto, y la honestidad estadística al reportar hallazgos piloto y límites de potencia conforme a los códigos de ética ACM/IEEE y del CIP. |
+| **4.c.2 Emite juicios informados considerando el impacto de las soluciones de ingeniería de software en contextos globales, económicos, ambientales y sociales** | **Carhuancote Domínguez, Gonzalo Alonso**<br>**AV1:** Analizó el impacto económico de las comisiones en plataformas tradicionales frente al modelo accesible de NextHappen para pequeños colectivos culturales de Lima.<br>**TP:** Seleccionó PostgreSQL y contenedores Docker sobre Render para mantener costos operativos sostenibles que permitan sostener comisiones bajas (6%–9%) para organizadores independientes.<br>**AV2:** Evaluó el impacto ambiental de la infraestructura de cómputo en la nube, seleccionando arquitecturas contenerizadas eficientes para minimizar el consumo de recursos de servidor y la huella de carbono.<br>**TF:** Evaluó la relación costo-beneficio de los experimentos mediante cálculos de escala estadística ($\alpha = 5\%$, potencia 80%, MDE) y el principio *Simplest Useful Thing*, evitando desperdiciar recursos de cómputo y tiempo de desarrollo en funcionalidades sin evidencia de valor.<br><br>**Arrieta Quispe, Alison Jimena**<br>**AV1:** Documentó cómo la falta de visibilidad de eventos independientes limita el desarrollo cultural y social en distritos periféricos de la capital.<br>**TP:** Incorporó soporte bilingüe (español/inglés mediante i18n) y diseño responsivo web/móvil para ampliar el alcance hacia residentes locales y turistas culturales en un contexto globalizado.<br>**AV2:** Lideró la evaluación de accesibilidad (WCAG 2.1 AA) para asegurar que la aplicación web y móvil sea inclusiva para usuarios con diferentes grados de capacidad visual y tecnológica.<br>**TF:** Sintetizó el impacto social y de usabilidad tras EXP-01 y EXP-03, priorizando la simplificación del formulario de creación de eventos (`Q6`) para que pequeños colectivos con menor experiencia digital puedan formalizar sus ferias sin barreras técnicas.<br><br>**Mamani Marca, Gabriel Cristian**<br>**AV1:** Evaluó la reducción del uso de papel y volantes impresos al digitalizar el ciclo completo de tickets y folletería mediante códigos QR dinámicos.<br>**TP:** Implementó el control de aforo digital y escaneo de entradas QR en puerta, reduciendo aglomeraciones y riesgos de seguridad física en locales independientes de aforo reducido.<br>**AV2:** Condujo la auditoría externa a una startup colega, analizando el impacto de la usabilidad y la claridad de la información en el éxito económico de emprendimientos digitales en el Perú.<br>**TF:** Aplicó criterios de eficiencia energética y sostenibilidad en Continuous Monitoring (7.4), manteniendo verificaciones livianas en Render y Vercel sin consultas redundantes sobre PostgreSQL para contener el consumo de recursos en la nube.<br><br>**Rivera Ayala, Gabriel Alejandro**<br>**AV1:** Estimó el beneficio social de centralizar agendas culturales para fortalecer el sentido de comunidad y el turismo cultural local en Lima.<br>**TP:** Implementó el catálogo geolocalizado con filtros por categoría y fecha en Vue.js (`Search.vue`), promoviendo visibilidad equitativa entre ferias de distintos distritos de Lima.<br>**AV2:** Diseñó mecanismos de mitigación para garantizar que los requerimientos de ancho de banda y almacenamiento de la aplicación web sean tolerables para usuarios con conexiones móviles limitadas en el país.<br>**TF:** Evaluó el impacto directo de los filtros rápidos junto al mapa (EXP-01) sobre el acceso oportuno a la oferta cultural y diseñó un plan de seguimiento económico que limita el tráfico de analítica en redes móviles.<br><br>**Said Conde, Yazid**<br>**AV1:** Analizó el contexto global de soluciones de eventos (Eventbrite, Meetup) y su desconexión con las particularidades operativas de los gestores culturales peruanos.<br>**TP:** Desplegó la solución en plataformas cloud modernas (GitHub Pages, Vercel y Render) evaluando disponibilidad y costos para garantizar viabilidad económica en la etapa temprana de Festora.<br>**AV2:** Configuró el pipeline de despliegue continuo con pruebas automatizadas que reducen los tiempos de respuesta y tiempos de inactividad del servicio, minimizando el impacto económico derivado de caídas del sistema durante la venta de entradas.<br>**TF:** Analizó integralmente los impactos en salud pública, inclusión, cohesión cultural, economía local, ambiente y jurisdicción global de datos en la Matriz de Evaluación Ética y de Impacto, definiendo mitigaciones concretas de diseño antes del pre-lanzamiento. | **Conclusiones consolidadas (AV1 + TP + AV2 + TF):**<br>El ciclo completo de NextHappen (AV1, TP, AV2 y TF) demuestra un juicio de ingeniería informado frente a impactos multidimensionales. En el plano social y cultural, democratiza la difusión de colectivos emergentes en Lima mediante búsqueda equitativa por distrito y categoría (validada en EXP-01) y reduce barreras de adopción para organizadores pequeños (EXP-03). En el ámbito económico, sostiene un modelo de comisiones accesibles (6%–9%), previene pérdidas por caídas en preventa mediante CI/CD y monitoreo en Render/Vercel, y ataca la inasistencia ferial con recordatorios y validación QR (EXP-02). En el ámbito ambiental, elimina entradas y volantes impresos y aplica economía de rastreo junto con contenedores Docker livianos para moderar el consumo energético cloud. Finalmente, en el plano global, integra accesibilidad (WCAG 2.1 AA), internacionalización (i18n) y protección de datos en infraestructura cloud internacional bajo estándares de cifrado y la Ley N.º 29733. |
 
 
 <div style="page-break-after: always;"></div>
